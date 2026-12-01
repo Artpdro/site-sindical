@@ -19,7 +19,7 @@ const QuemSomos = () => (
             Como entidade sindical, atua na negociação e na assinatura das Convenções Coletivas de Trabalho junto ao sindicato dos empregados, estabelecendo condições como piso salarial, reajustes e regras de jornada que dão segurança jurídica a lojistas e colaboradores. Essas convenções estão disponíveis para consulta e download neste site.
           </p>
           <p>
-            O sindicato também orienta as empresas em temas do dia a dia do comércio, como o funcionamento em domingos e feriados, a interpretação das normas coletivas e as obrigações trabalhistas e sindicais, além de promover a aproximação entre os empresários, por meio de convênios, eventos, capacitações e ações em parceria com instituições como o Sistema Fecomércio, o Sebrae, o Sesc e o Senac.
+            O sindicato também orienta as empresas em temas do dia a dia do comércio, como o funcionamento em domingos e feriados, a interpretação das normas coletivas e as obrigações trabalhistas e sindicais, além de promover a aproximação entre os empresários, por meio de convênios, eventos, capacitações e ações em parceria com instituições como o Sistema Fecomércio, o Sesc e o Senac.
           </p>
           <p>
             Fortalecer o comércio local, valorizar o empreendedor garanhuense e contribuir para o desenvolvimento econômico da cidade são os compromissos que guiam o trabalho do Sindilojas Garanhuns.
