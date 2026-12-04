@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index.tsx";
 import QuemSomos from "./pages/QuemSomos.tsx";
 import Servicos from "./pages/Servicos.tsx";
+import ServicoDetalhe from "./pages/ServicoDetalhe.tsx";
 import Contato from "./pages/Contato.tsx";
 import AssociarSe from "./pages/AssociarSe.tsx";
 import ConvencaoColetiva from "./pages/ConvencaoColetiva.tsx";
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/quem-somos" element={<QuemSomos />} />
           <Route path="/servicos" element={<Servicos />} />
+          <Route path="/servicos/:slug" element={<ServicoDetalhe />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/associar-se" element={<AssociarSe />} />
           <Route path="/convencao-coletiva" element={<ConvencaoColetiva />} />

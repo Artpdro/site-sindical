@@ -17,8 +17,6 @@ const fadeUp = {
   transition: { duration: 0.5 },
 };
 
-const anosDeHistoria = new Date().getFullYear() - SINDICATO.anoFundacao;
-
 const FAIXA = [
   "Comércio de bens e serviços",
   "Santa Cruz do Capibaribe",
@@ -104,69 +102,42 @@ const Faixa = () => (
   </div>
 );
 
-const Sobre = () => (
+const PORTAIS = [
+  { to: "/quem-somos", titulo: "O Sindicato", texto: "Quem somos, missão e dados da entidade." },
+  { to: "/servicos", titulo: "Serviços", texto: "Como apoiamos as empresas do comércio." },
+  { to: "/convencao-coletiva", titulo: "Convenção Coletiva", texto: "Regras e instrumentos da categoria." },
+  { to: "/feriados", titulo: "Feriados 2026", texto: "Calendário e funcionamento do comércio." },
+  { to: "/diretoria", titulo: "Diretoria", texto: "Quem representa a categoria." },
+  { to: "/contato", titulo: "Contato", texto: "Telefone, e-mail, endereço e mapa." },
+];
+
+const Portal = () => (
   <section className="paper py-20 md:py-28">
-    <div className="container grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:items-start">
-      <motion.div {...fadeUp} className="lg:sticky lg:top-28">
-        <p className="eyebrow text-accent">O Sindicato</p>
-        <p className="mt-4 font-display text-[7rem] font-bold leading-none text-ink md:text-[9rem]">{anosDeHistoria}</p>
-        <p className="mt-1 font-display text-xl text-primary">anos defendendo o comércio de Santa Cruz</p>
-        <div className="mt-6 h-1 w-20 bg-brass" />
-      </motion.div>
-
-      <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }} className="space-y-6">
-        <h2 className="font-display text-3xl font-bold leading-tight text-ink md:text-4xl">
-          Representatividade para quem movimenta a economia da cidade
-        </h2>
-        <p className="leading-relaxed text-muted-foreground">
-          <span className="mono mr-2 text-xs font-semibold text-accent">Art. 1º</span>
-          O <strong className="text-foreground">{SINDICATO.razaoSocial}</strong> é a entidade sindical patronal que
-          representa as empresas do comércio de bens e serviços de Santa Cruz do Capibaribe, no Agreste de Pernambuco.
-        </p>
-        <p className="leading-relaxed text-muted-foreground">
-          <span className="mono mr-2 text-xs font-semibold text-accent">Art. 2º</span>
-          Em uma cidade reconhecida como um dos maiores polos de confecções do país, o sindicato atua para dar segurança
-          às relações de trabalho, defender os interesses do empresariado e contribuir com o desenvolvimento do comércio
-          local.
-        </p>
-        <Button variant="outline" className="rounded-none border-ink text-ink hover:bg-ink hover:text-primary-foreground" asChild>
-          <Link to="/quem-somos">
-            Saiba mais sobre o sindicato <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
-      </motion.div>
-    </div>
-  </section>
-);
-
-const Atuacao = () => (
-  <section className="bg-primary py-20 text-primary-foreground md:py-28">
     <div className="container">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <p className="eyebrow text-brass">Atuação</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl font-bold md:text-5xl">Como o sindicato apoia sua empresa</h2>
-        </div>
-        <Link to="/servicos" className="mono inline-flex items-center gap-2 text-xs uppercase tracking-widest text-brass hover:underline">
-          Ver todos os serviços <ArrowRight className="h-4 w-4" />
-        </Link>
+      <div className="max-w-2xl">
+        <p className="eyebrow text-accent">Navegue pelo site</p>
+        <h2 className="mt-3 font-display text-3xl font-bold text-ink md:text-5xl">O que você procura?</h2>
+        <p className="mt-4 text-muted-foreground">
+          O Sindilojas representa as empresas do comércio de bens e serviços de Santa Cruz do Capibaribe. Escolha uma seção para continuar.
+        </p>
       </div>
-
-      <ul className="mt-14 border-t border-white/25">
-        {SERVICOS.map((s, i) => (
-          <motion.li key={s.title} {...fadeUp} transition={{ duration: 0.4, delay: i * 0.05 }}>
+      <div className="mt-12 grid border-l border-t border-ink/25 sm:grid-cols-2 lg:grid-cols-3">
+        {PORTAIS.map((p, i) => (
+          <motion.div key={p.to} {...fadeUp} transition={{ duration: 0.4, delay: i * 0.05 }}>
             <Link
-              to={s.link}
-              className="group grid items-center gap-x-8 gap-y-2 border-b border-white/25 px-2 py-7 transition-colors hover:bg-white/[0.06] md:grid-cols-[70px_1fr_1.2fr_40px] md:px-4"
+              to={p.to}
+              className="group relative flex h-full min-h-[210px] flex-col justify-between border-b border-r border-ink/25 p-8 transition-colors hover:bg-ink hover:text-primary-foreground"
             >
-              <span className="mono text-sm text-brass">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-display text-2xl font-semibold transition-transform group-hover:translate-x-1">{s.title}</h3>
-              <p className="text-sm leading-relaxed text-primary-foreground/70">{s.description}</p>
-              <ArrowUpRight className="hidden h-5 w-5 text-brass opacity-40 transition-all group-hover:opacity-100 md:block" />
+              <span className="mono text-xs text-accent group-hover:text-brass">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="font-display text-2xl font-semibold md:text-3xl">{p.titulo}</h3>
+                <p className="mt-2 text-sm text-muted-foreground group-hover:text-primary-foreground/70">{p.texto}</p>
+              </div>
+              <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 text-brass opacity-40 transition-all group-hover:opacity-100" />
             </Link>
-          </motion.li>
+          </motion.div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 );
@@ -218,8 +189,7 @@ const Index = () => (
       <Hero />
       <Ficha />
       <Faixa />
-      <Sobre />
-      <Atuacao />
+      <Portal />
       <Localizacao />
       <Chamada />
     </main>
