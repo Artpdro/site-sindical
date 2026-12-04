@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,27 +7,27 @@
 @layer base {
   :root {
     /* Paleta derivada da logo do Sindilojas Santa Cruz do Capibaribe */
-    --background: 42 30% 96%;
-    --foreground: 228 40% 14%;
+    --background: 213 30% 97%;
+    --foreground: 227 38% 16%;
 
-    --card: 45 40% 99%;
-    --card-foreground: 228 40% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 227 38% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 228 40% 14%;
+    --popover-foreground: 227 38% 16%;
 
     /* Azul-marinho da logo */
-    --primary: 229 45% 32%;
+    --primary: 227 35% 33%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 22% 91%;
-    --secondary-foreground: 229 45% 28%;
+    --secondary: 214 38% 93%;
+    --secondary-foreground: 227 35% 28%;
 
-    --muted: 40 18% 92%;
-    --muted-foreground: 226 14% 42%;
+    --muted: 214 28% 93%;
+    --muted-foreground: 225 14% 40%;
 
     /* Azul-celeste da logo */
-    --accent: 211 64% 54%;
+    --accent: 210 50% 48%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 4 74% 48%;
@@ -36,29 +36,30 @@
     --success: 160 64% 34%;
     --success-foreground: 0 0% 100%;
 
-    --border: 36 16% 82%;
-    --input: 36 16% 78%;
-    --ring: 211 64% 54%;
+    --border: 216 24% 85%;
+    --input: 216 24% 80%;
+    --ring: 210 50% 48%;
 
     --radius: 0.25rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 229 45% 32%;
+    --sidebar-primary: 227 35% 33%;
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 211 64% 54%;
+    --sidebar-ring: 210 50% 48%;
 
-    --brass: 38 78% 52%;
-    --ink: 229 50% 14%;
-    --font-display: 'Fraunces', Georgia, serif;
+    --brass: 210 50% 48%;
+    --sky: 208 66% 70%;
+    --ink: 227 38% 19%;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     --font-body: 'IBM Plex Sans', system-ui, sans-serif;
 
-    --shadow-card: 0 1px 2px 0 hsl(229 45% 20% / 0.06);
-    --shadow-card-hover: 0 10px 28px -12px hsl(229 45% 20% / 0.22);
+    --shadow-card: 0 1px 2px 0 hsl(227 35% 33% / 0.08);
+    --shadow-card-hover: 0 10px 28px -12px hsl(227 35% 25% / 0.22);
   }
 
   .dark {
@@ -106,8 +107,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -130,7 +130,7 @@
 
   /* Textura de papel sutil */
   .paper {
-    background-image: radial-gradient(hsl(229 45% 20% / 0.05) 1px, transparent 1px);
+    background-image: radial-gradient(hsl(227 35% 33% / 0.06) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 

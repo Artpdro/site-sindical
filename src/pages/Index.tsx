@@ -26,23 +26,23 @@ const FAIXA = [
 ];
 
 const Hero = () => (
-  <section className="relative overflow-hidden bg-ink text-primary-foreground">
+  <section className="relative overflow-hidden bg-primary text-primary-foreground">
     <div className="stripes absolute inset-0 opacity-40" aria-hidden />
     <ChevronMark className="pointer-events-none absolute -right-24 -top-16 hidden h-[125%] text-accent/30 lg:block" />
     <div className="container relative grid gap-12 pb-28 pt-16 md:pt-24 lg:grid-cols-[1.5fr_1fr] lg:pb-36">
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <p className="eyebrow flex items-center gap-3 text-brass">
+        <p className="eyebrow flex items-center gap-3 text-sky">
           <span className="h-px w-10 bg-brass" /> Sindicato patronal do comércio
         </p>
         <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] text-balance md:text-6xl lg:text-[4.6rem]">
-          A voz do comércio de <span className="italic text-accent">Santa Cruz</span> do Capibaribe
+          A voz do comércio de <span className="italic text-sky">Santa Cruz</span> do Capibaribe
         </h1>
         <p className="mt-7 max-w-xl text-base leading-relaxed text-primary-foreground/75 md:text-lg">
           Representamos as empresas do comércio de bens e serviços do município, negociamos a Convenção Coletiva da
           categoria e orientamos empresários no dia a dia do negócio.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button size="lg" className="rounded-none bg-brass font-semibold text-ink hover:bg-brass/90" asChild>
+          <Button size="lg" className="rounded-none bg-accent font-semibold text-white hover:bg-accent/90" asChild>
             <Link to="/servicos">
               Nossa atuação <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
@@ -90,12 +90,12 @@ const Ficha = () => (
 );
 
 const Faixa = () => (
-  <div className="mt-20 overflow-hidden border-y border-ink bg-brass py-3 text-ink" aria-hidden="true">
+  <div className="mt-20 overflow-hidden border-y border-ink bg-accent py-3 text-white" aria-hidden="true">
     <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
       {[...FAIXA, ...FAIXA, ...FAIXA, ...FAIXA].map((t, i) => (
         <span key={i} className="mono flex items-center gap-10 text-xs font-medium uppercase tracking-[0.2em]">
           {t}
-          <span className="text-ink/50">◆</span>
+          <span className="text-white/60">◆</span>
         </span>
       ))}
     </div>
@@ -128,12 +128,12 @@ const Portal = () => (
               to={p.to}
               className="group relative flex h-full min-h-[210px] flex-col justify-between border-b border-r border-ink/25 p-8 transition-colors hover:bg-ink hover:text-primary-foreground"
             >
-              <span className="mono text-xs text-accent group-hover:text-brass">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mono text-xs text-accent group-hover:text-sky">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="font-display text-2xl font-semibold md:text-3xl">{p.titulo}</h3>
                 <p className="mt-2 text-sm text-muted-foreground group-hover:text-primary-foreground/70">{p.texto}</p>
               </div>
-              <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 text-brass opacity-40 transition-all group-hover:opacity-100" />
+              <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 text-accent opacity-60 transition-all group-hover:text-sky group-hover:opacity-100" />
             </Link>
           </motion.div>
         ))}
@@ -169,7 +169,7 @@ const Chamada = () => (
         <p className="mt-2 text-primary-foreground/70">Fale com o Sindilojas e conheça como podemos apoiar o seu negócio.</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button size="lg" className="rounded-none bg-brass font-semibold text-ink hover:bg-brass/90" asChild>
+        <Button size="lg" className="rounded-none bg-accent font-semibold text-white hover:bg-accent/90" asChild>
           <Link to="/associar-se">Quero me associar</Link>
         </Button>
         <Button size="lg" variant="ghost" className="rounded-none border border-white/30 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground" asChild>

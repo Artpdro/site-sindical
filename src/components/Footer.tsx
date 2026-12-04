@@ -24,7 +24,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="eyebrow text-brass">Navegação</h2>
+            <h2 className="eyebrow text-sky">Navegação</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {[...NAV_LINKS, { label: "Associe-se", path: "/associar-se" }].map((link) => (
                 <li key={link.path}>
@@ -37,23 +37,23 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="eyebrow text-brass">Atendimento</h2>
+            <h2 className="eyebrow text-sky">Atendimento</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a href={MAPA_LINK_URL} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 opacity-80 hover:opacity-100">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
                   {ENDERECO_COMPLETO}
                 </a>
               </li>
               <li>
                 <a href={SINDICATO.telefoneHref} className="flex items-center gap-2 opacity-80 hover:opacity-100">
-                  <Phone className="h-4 w-4 shrink-0 text-brass" />
+                  <Phone className="h-4 w-4 shrink-0 text-sky" />
                   {SINDICATO.telefone}
                 </a>
               </li>
               <li>
                 <a href={`mailto:${SINDICATO.email}`} className="flex items-center gap-2 break-all opacity-80 hover:opacity-100">
-                  <Mail className="h-4 w-4 shrink-0 text-brass" />
+                  <Mail className="h-4 w-4 shrink-0 text-sky" />
                   {SINDICATO.email}
                 </a>
               </li>
@@ -61,7 +61,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="eyebrow text-brass">Links úteis</h2>
+            <h2 className="eyebrow text-sky">Links úteis</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {LINKS_UTEIS.map((p) => (
                 <li key={p.name}>
