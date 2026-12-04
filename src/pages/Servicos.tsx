@@ -13,7 +13,7 @@ const Servicos = () => (
               <span className="mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="font-display text-2xl font-semibold text-ink">{s.title}</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">{s.description}</p>
-              <ArrowUpRight className="hidden h-5 w-5 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:block" />
+              <ArrowUpRight className="hidden h-5 w-5 text-brass transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:block" />
             </Link>
           </li>
         ))}

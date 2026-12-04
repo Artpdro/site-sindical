@@ -17,7 +17,7 @@ const PageLayout = ({ title, subtitle, eyebrow, children }: PageLayoutProps) => 
         <div className="container relative py-12 md:py-20">
           <p className="mono flex items-center gap-2 text-xs text-muted-foreground">
             <Link to="/" className="hover:text-primary hover:underline">Início</Link>
-            <span className="text-accent">/</span>
+            <span className="text-brass">/</span>
             <span className="text-primary">{title}</span>
           </p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>

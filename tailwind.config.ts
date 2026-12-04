@@ -20,7 +20,6 @@ export default {
       },
       colors: {
         brass: "hsl(var(--brass))",
-        sky: "hsl(var(--sky))",
         ink: "hsl(var(--ink))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

@@ -22,7 +22,7 @@ const ServicoDetalhe = () => {
             <ul className="mt-10 divide-y divide-border border-y border-border">
               {s.pontos.map((p) => (
                 <li key={p} className="flex items-start gap-4 py-5 text-muted-foreground">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brass" />
                   {p}
                 </li>
               ))}
@@ -35,17 +35,17 @@ const ServicoDetalhe = () => {
           </div>
 
           <aside className="h-fit bg-ink p-8 text-primary-foreground">
-            <p className="eyebrow text-sky">Precisa de ajuda?</p>
+            <p className="eyebrow text-brass">Precisa de ajuda?</p>
             <p className="mt-3 font-display text-2xl font-bold">Fale com a sede</p>
             <ul className="mt-6 space-y-4 text-sm">
               <li>
-                <a href={SINDICATO.telefoneHref} className="flex items-center gap-3 hover:text-sky">
-                  <Phone className="h-4 w-4 text-sky" /> <span className="mono">{SINDICATO.telefone}</span>
+                <a href={SINDICATO.telefoneHref} className="flex items-center gap-3 hover:text-brass">
+                  <Phone className="h-4 w-4 text-brass" /> <span className="mono">{SINDICATO.telefone}</span>
                 </a>
               </li>
               <li>
-                <a href={`mailto:${SINDICATO.email}`} className="flex items-center gap-3 break-all hover:text-sky">
-                  <Mail className="h-4 w-4 shrink-0 text-sky" /> <span className="mono text-[13px]">{SINDICATO.email}</span>
+                <a href={`mailto:${SINDICATO.email}`} className="flex items-center gap-3 break-all hover:text-brass">
+                  <Mail className="h-4 w-4 shrink-0 text-brass" /> <span className="mono text-[13px]">{SINDICATO.email}</span>
                 </a>
               </li>
             </ul>
