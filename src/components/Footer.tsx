@@ -5,8 +5,8 @@ import { NAV_LINKS, LINKS_UTEIS, SINDICATO, ENDERECO_COMPLETO, MAPA_LINK_URL } f
 
 const Footer = () => {
   return (
-    <footer className="relative overflow-hidden bg-[hsl(229_48%_18%)] text-primary-foreground">
-      <div className="h-1.5 bg-gradient-to-r from-accent via-primary to-accent" />
+    <footer className="relative overflow-hidden bg-ink text-primary-foreground">
+      <div className="h-1 bg-brass" />
       <div className="container py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr]">
           <div>
@@ -24,7 +24,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="eyebrow text-accent">Navegação</h2>
+            <h2 className="eyebrow text-brass">Navegação</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {[...NAV_LINKS, { label: "Associe-se", path: "/associar-se" }].map((link) => (
                 <li key={link.path}>
@@ -37,23 +37,23 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="eyebrow text-accent">Atendimento</h2>
+            <h2 className="eyebrow text-brass">Atendimento</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a href={MAPA_LINK_URL} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 opacity-80 hover:opacity-100">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
                   {ENDERECO_COMPLETO}
                 </a>
               </li>
               <li>
                 <a href={SINDICATO.telefoneHref} className="flex items-center gap-2 opacity-80 hover:opacity-100">
-                  <Phone className="h-4 w-4 shrink-0 text-accent" />
+                  <Phone className="h-4 w-4 shrink-0 text-brass" />
                   {SINDICATO.telefone}
                 </a>
               </li>
               <li>
                 <a href={`mailto:${SINDICATO.email}`} className="flex items-center gap-2 break-all opacity-80 hover:opacity-100">
-                  <Mail className="h-4 w-4 shrink-0 text-accent" />
+                  <Mail className="h-4 w-4 shrink-0 text-brass" />
                   {SINDICATO.email}
                 </a>
               </li>
@@ -61,7 +61,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="eyebrow text-accent">Links úteis</h2>
+            <h2 className="eyebrow text-brass">Links úteis</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {LINKS_UTEIS.map((p) => (
                 <li key={p.name}>

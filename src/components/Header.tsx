@@ -6,7 +6,7 @@ import logo from "@/assets/logo-sindilojas-scc.png";
 import { NAV_LINKS, SINDICATO, ENDERECO_COMPLETO, MAPA_LINK_URL } from "@/data/sindicato";
 
 const TopBar = () => (
-  <div className="hidden bg-primary text-primary-foreground md:block">
+  <div className="hidden bg-ink text-primary-foreground md:block">
     <div className="container flex h-9 items-center justify-between text-xs">
       <a
         href={MAPA_LINK_URL}
@@ -35,7 +35,7 @@ const Header = () => {
   const [open, setOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[3px] after:origin-left after:bg-accent after:transition-transform ${
+    `relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[3px] after:origin-left after:bg-brass after:transition-transform ${
       isActive
         ? "text-primary after:scale-x-100"
         : "text-muted-foreground hover:text-primary after:scale-x-0 hover:after:scale-x-100"
@@ -44,13 +44,13 @@ const Header = () => {
   return (
     <>
       <TopBar />
-      <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      <header className="sticky top-0 z-50 border-b-2 border-ink bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/90">
         <div className="container flex h-20 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3" aria-label="Página inicial do Sindilojas Santa Cruz do Capibaribe">
             <img src={logo} alt="Logo do Sindilojas Santa Cruz do Capibaribe" className="h-14 w-auto" />
             <span className="hidden leading-tight sm:block">
-              <span className="block font-display text-lg font-bold text-primary">Sindilojas</span>
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <span className="block font-display text-xl font-bold text-ink">Sindilojas</span>
+              <span className="block mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                 Santa Cruz do Capibaribe
               </span>
             </span>
@@ -65,14 +65,14 @@ const Header = () => {
           </nav>
 
           <div className="hidden xl:block">
-            <Button asChild className="rounded-sm">
+            <Button asChild className="rounded-none bg-ink hover:bg-primary">
               <Link to="/associar-se">Associe-se</Link>
             </Button>
           </div>
 
           <button
             onClick={() => setOpen(!open)}
-            className="rounded-sm p-2 text-primary xl:hidden"
+            className="rounded-none p-2 text-primary xl:hidden"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
           >
@@ -91,7 +91,7 @@ const Header = () => {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     `border-l-[3px] px-3 py-2.5 text-sm font-medium ${
-                      isActive ? "border-accent bg-secondary text-primary" : "border-transparent text-muted-foreground"
+                      isActive ? "border-brass bg-secondary text-primary" : "border-transparent text-muted-foreground"
                     }`
                   }
                 >
@@ -107,7 +107,7 @@ const Header = () => {
                 <Mail className="h-4 w-4 shrink-0 text-accent" /> {SINDICATO.email}
               </a>
             </div>
-            <Button asChild className="mt-4 w-full rounded-sm">
+            <Button asChild className="mt-4 w-full rounded-none bg-ink">
               <Link to="/associar-se" onClick={() => setOpen(false)}>
                 Associe-se
               </Link>

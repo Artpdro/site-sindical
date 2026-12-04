@@ -2,51 +2,50 @@ import { MapPin, Phone, Mail, Navigation, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SINDICATO, ENDERECO_COMPLETO, MAPA_EMBED_URL, MAPA_LINK_URL } from "@/data/sindicato";
 
-type Props = { heightClass?: string };
-
-/** Mapa (Google Maps embed) com cartão de contato sobreposto. */
-const LocationMap = ({ heightClass = "h-[420px] md:h-[480px]" }: Props) => (
-  <div className="relative border border-border bg-card shadow-card">
-    <iframe
-      title="Mapa: localização da sede do Sindilojas Santa Cruz do Capibaribe"
-      src={MAPA_EMBED_URL}
-      className={`block w-full ${heightClass}`}
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-      allowFullScreen
-    />
-    <div className="border-t border-border bg-card p-6 md:absolute md:left-6 md:top-6 md:w-[340px] md:border md:shadow-card-hover">
-      <p className="eyebrow text-accent">Sede</p>
-      <h3 className="mt-1 font-display text-xl font-bold text-primary">Sindilojas Santa Cruz</h3>
-      <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-        <li className="flex items-start gap-2.5">
-          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-          {ENDERECO_COMPLETO}
+/** Painel de contato + mapa (Google Maps embed), lado a lado. */
+const LocationMap = () => (
+  <div className="grid overflow-hidden border border-ink/20 shadow-card-hover lg:grid-cols-[390px_1fr]">
+    <div className="relative bg-ink p-8 text-primary-foreground">
+      <p className="eyebrow text-brass">Sede · Centro</p>
+      <h3 className="mt-3 font-display text-3xl font-bold leading-tight">Rua Júlia Aragão, 249</h3>
+      <p className="mt-1 text-sm opacity-70">Santa Cruz do Capibaribe – PE</p>
+      <ul className="mt-8 space-y-4 text-sm">
+        <li className="flex items-start gap-3 border-t border-white/15 pt-4">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+          <span className="opacity-85">{ENDERECO_COMPLETO}</span>
         </li>
-        <li>
-          <a href={SINDICATO.telefoneHref} className="flex items-center gap-2.5 hover:text-primary">
-            <Phone className="h-4 w-4 shrink-0 text-accent" />
-            {SINDICATO.telefone}
+        <li className="border-t border-white/15 pt-4">
+          <a href={SINDICATO.telefoneHref} className="flex items-center gap-3 hover:text-brass">
+            <Phone className="h-4 w-4 shrink-0 text-brass" />
+            <span className="mono">{SINDICATO.telefone}</span>
           </a>
         </li>
-        <li>
-          <a href={`mailto:${SINDICATO.email}`} className="flex items-center gap-2.5 break-all hover:text-primary">
-            <Mail className="h-4 w-4 shrink-0 text-accent" />
-            {SINDICATO.email}
+        <li className="border-t border-white/15 pt-4">
+          <a href={`mailto:${SINDICATO.email}`} className="flex items-center gap-3 break-all hover:text-brass">
+            <Mail className="h-4 w-4 shrink-0 text-brass" />
+            <span className="mono text-[13px]">{SINDICATO.email}</span>
           </a>
         </li>
-        <li className="flex items-center gap-2.5">
-          <FileText className="h-4 w-4 shrink-0 text-accent" />
-          CNPJ {SINDICATO.cnpj}
+        <li className="flex items-center gap-3 border-t border-white/15 pt-4">
+          <FileText className="h-4 w-4 shrink-0 text-brass" />
+          <span className="mono text-[13px] opacity-85">CNPJ {SINDICATO.cnpj}</span>
         </li>
       </ul>
-      <Button asChild className="mt-5 w-full rounded-sm">
+      <Button asChild className="mt-8 w-full rounded-none bg-brass font-semibold text-ink hover:bg-brass/90">
         <a href={MAPA_LINK_URL} target="_blank" rel="noopener noreferrer">
           <Navigation className="mr-2 h-4 w-4" />
           Como chegar
         </a>
       </Button>
     </div>
+    <iframe
+      title="Mapa: localização da sede do Sindilojas Santa Cruz do Capibaribe"
+      src={MAPA_EMBED_URL}
+      className="block h-[380px] w-full bg-secondary lg:h-full lg:min-h-[480px]"
+      loading="lazy"
+      referrerPolicy="no-referrer-when-downgrade"
+      allowFullScreen
+    />
   </div>
 );
 

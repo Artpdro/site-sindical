@@ -12,10 +12,10 @@ const AssociarSe = () => (
           nossa sede para conhecer as condições e a documentação necessária.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button size="lg" className="rounded-sm" asChild>
+          <Button size="lg" className="rounded-none" asChild>
             <a href={SINDICATO.telefoneHref}><Phone className="mr-2 h-4 w-4" />{SINDICATO.telefone}</a>
           </Button>
-          <Button size="lg" variant="outline" className="rounded-sm" asChild>
+          <Button size="lg" variant="outline" className="rounded-none" asChild>
             <a href={`mailto:${SINDICATO.email}?subject=Quero%20me%20associar`}><Mail className="mr-2 h-4 w-4" />Enviar e-mail</a>
           </Button>
         </div>

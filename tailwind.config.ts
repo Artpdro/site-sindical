@@ -14,10 +14,13 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Source Serif 4'", "Georgia", "serif"],
+        display: ["Fraunces", "Georgia", "serif"],
+        mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
         body: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
       },
       colors: {
+        brass: "hsl(var(--brass))",
+        ink: "hsl(var(--ink))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
