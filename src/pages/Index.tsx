@@ -29,7 +29,7 @@ const Hero = () => (
   <section className="relative overflow-hidden bg-ink text-primary-foreground">
     <div className="stripes absolute inset-0 opacity-40" aria-hidden />
     <ChevronMark className="pointer-events-none absolute -right-24 -top-16 hidden h-[125%] text-accent/30 lg:block" />
-    <div className="container relative grid gap-12 pb-28 pt-16 md:pt-24 lg:grid-cols-[1.5fr_1fr] lg:pb-36">
+    <div className="container relative grid gap-12 pb-20 pt-16 md:pt-24 lg:grid-cols-[1.5fr_1fr] lg:pb-24">
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         <p className="eyebrow flex items-center gap-3 text-brass">
           <span className="h-px w-10 bg-brass" /> Sindicato patronal do comércio
@@ -68,29 +68,8 @@ const Hero = () => (
   </section>
 );
 
-/** "Ficha" do sindicato, sobreposta à base do hero, como cabeçalho de documento. */
-const Ficha = () => (
-  <section className="relative z-10 -mt-14">
-    <div className="container">
-      <dl className="grid divide-y divide-border border border-ink/15 bg-card shadow-card-hover sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        {[
-          ["Fundação", SINDICATO.fundacao],
-          ["Base territorial", SINDICATO.baseTerritorial],
-          ["Categoria", "Comércio de bens e serviços"],
-          ["CNPJ", SINDICATO.cnpj],
-        ].map(([k, v]) => (
-          <div key={k} className="p-6">
-            <dt className="eyebrow text-muted-foreground">{k}</dt>
-            <dd className="mt-2 font-display text-lg font-semibold text-ink">{v}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-);
-
 const Faixa = () => (
-  <div className="mt-20 overflow-hidden border-y border-ink bg-brass py-3 text-ink" aria-hidden="true">
+  <div className="overflow-hidden border-y border-ink bg-brass py-3 text-ink" aria-hidden="true">
     <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
       {[...FAIXA, ...FAIXA, ...FAIXA, ...FAIXA].map((t, i) => (
         <span key={i} className="mono flex items-center gap-10 text-xs font-medium uppercase tracking-[0.2em]">
@@ -187,7 +166,6 @@ const Index = () => (
     <Header />
     <main className="flex-1">
       <Hero />
-      <Ficha />
       <Faixa />
       <Portal />
       <Localizacao />
