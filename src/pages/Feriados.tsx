@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { anosFeriados, feriadosNacionais, type Feriado } from "@/data/feriados";
+import { anosFeriados, feriadosDoAno, type Feriado } from "@/data/feriados";
 
 const diaSemana = (iso: string) => {
   const s = new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { weekday: "long" });
@@ -32,7 +32,7 @@ const FeriadoTable = ({ feriados }: { feriados: Feriado[] }) => (
             <td className="hidden whitespace-nowrap px-4 py-3 text-muted-foreground sm:table-cell">{diaSemana(f.data)}</td>
             <td className="px-4 py-3 text-muted-foreground">{f.nome}</td>
             <td className="hidden px-4 py-3 md:table-cell">
-              <span className="inline-block rounded-sm bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">{f.tipo}</span>
+              <span className={`inline-block rounded-sm px-2 py-0.5 text-xs font-medium ${f.tipo === "Nacional" ? "bg-primary/10 text-primary" : "bg-accent/15 text-accent-foreground"}`}>{f.tipo}</span>
             </td>
             <td className="hidden px-4 py-3 text-xs text-muted-foreground lg:table-cell">{f.lei}</td>
           </tr>
@@ -58,7 +58,7 @@ const Feriados = () => {
               </div>
               <div>
                 <h1 className="font-display text-2xl font-bold text-primary-foreground md:text-3xl">Feriados</h1>
-                <p className="mt-0.5 text-sm text-primary-foreground/70">Consulte os feriados nacionais e solicite abertura do seu estabelecimento</p>
+                <p className="mt-0.5 text-sm text-primary-foreground/70">Consulte os feriados nacionais e municipais de Garanhuns e solicite abertura do seu estabelecimento</p>
               </div>
             </motion.div>
           </div>
@@ -85,8 +85,8 @@ const Feriados = () => {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mt-10">
-              <h2 className="font-display text-xl font-bold text-foreground">Feriados Nacionais</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Selecione o ano para visualizar a relação de feriados nacionais.</p>
+              <h2 className="font-display text-xl font-bold text-foreground">Feriados Nacionais e Municipais</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Selecione o ano para visualizar a relação de feriados nacionais e municipais de Garanhuns.</p>
 
               <div className="mt-6">
                 <Tabs defaultValue={padrao}>
@@ -98,14 +98,14 @@ const Feriados = () => {
                   {anosFeriados.map((ano) => (
                     <TabsContent key={ano} value={String(ano)} className="mt-4">
                       <div className="border border-border bg-card shadow-card">
-                        <FeriadoTable feriados={feriadosNacionais(ano)} />
+                        <FeriadoTable feriados={feriadosDoAno(ano)} />
                       </div>
                     </TabsContent>
                   ))}
                 </Tabs>
               </div>
               <p className="mt-4 text-xs text-muted-foreground">
-                Feriados estaduais, municipais e datas previstas em convenção coletiva serão divulgados pelo Sindilojas Garanhuns – Sindicato do Comércio da cidade de Garanhuns.
+                Feriados municipais conforme a Lei Municipal nº 4.752/2021 (que revisou a Lei nº 3.946/2013). Corpus Christi e Sexta-Feira da Paixão são datas móveis, calculadas a partir da Páscoa. Demais datas, como as previstas em convenção coletiva, serão divulgadas pelo Sindilojas Garanhuns – Sindicato do Comércio da cidade de Garanhuns.
               </p>
             </motion.div>
           </div>

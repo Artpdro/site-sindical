@@ -11,7 +11,7 @@ export const site = {
   contact: {
     address: "Av. Santo Antônio, 203, 2º andar, sala 28 — Santo Antônio, Garanhuns - PE, CEP 55293-000",
     phones: ["(87) 3761-2908"],
-    emails: [] as string[],
+    emails: ["scvgaranhuns@yahoo.com.br"],
     whatsapp: "",
     hours: "",
     /** Endereço usado para localizar o pino no mapa (sem andar/sala). */
