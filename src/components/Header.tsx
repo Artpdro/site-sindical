@@ -35,7 +35,7 @@ const Header = () => {
   const [open, setOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[3px] after:origin-left after:bg-brass after:transition-transform ${
+    `relative whitespace-nowrap px-2.5 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-2.5 after:-bottom-[1px] after:h-[3px] after:origin-left after:bg-brass after:transition-transform ${
       isActive
         ? "text-primary after:scale-x-100"
         : "text-muted-foreground hover:text-primary after:scale-x-0 hover:after:scale-x-100"
@@ -50,7 +50,7 @@ const Header = () => {
             <img src={logo} alt="Logo do Sindilojas Santa Cruz do Capibaribe" className="h-14 w-auto" />
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-xl font-bold text-ink">Sindilojas</span>
-              <span className="block mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="mono hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground 2xl:block">
                 Santa Cruz do Capibaribe
               </span>
             </span>

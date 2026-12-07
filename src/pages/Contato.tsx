@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, FileText } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import LocationMap from "@/components/LocationMap";
 import { SINDICATO, ENDERECO_COMPLETO } from "@/data/sindicato";
@@ -7,14 +7,13 @@ const itens = [
   { icon: MapPin, label: "Endereço", value: ENDERECO_COMPLETO, href: undefined },
   { icon: Phone, label: "Telefone", value: SINDICATO.telefone, href: SINDICATO.telefoneHref },
   { icon: Mail, label: "E-mail", value: SINDICATO.email, href: `mailto:${SINDICATO.email}` },
-  { icon: FileText, label: "CNPJ", value: SINDICATO.cnpj, href: undefined },
 ];
 
 const Contato = () => (
   <PageLayout eyebrow="Fale conosco" title="Contato" subtitle="Atendimento às empresas do comércio de Santa Cruz do Capibaribe.">
     <section className="py-14 md:py-20">
       <div className="container">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {itens.map((i) => {
             const body = (
               <>

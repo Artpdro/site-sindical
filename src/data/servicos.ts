@@ -47,20 +47,20 @@ export const SERVICOS: Servico[] = [
     linkLabel: "Ver Convenção Coletiva",
   },
   {
-    slug: "feriados-e-dia-do-comerciario",
+    slug: "domingos-e-feriados",
     icon: CalendarDays,
-    title: "Feriados e Dia do Comerciário",
+    title: "Domingos e Feriados",
     description:
-      "Orientação sobre o funcionamento do comércio em feriados, domingos e no Dia do Comerciário, conforme a Convenção Coletiva vigente.",
+      "Orientação e solicitação de abertura do comércio em domingos e feriados, conforme a Convenção Coletiva vigente.",
     resumo:
-      "O funcionamento do comércio em feriados e domingos segue o que estabelece a Convenção Coletiva vigente. O sindicato orienta as empresas e divulga o calendário para facilitar o planejamento.",
+      "O funcionamento do comércio em domingos e feriados segue o que estabelece a Convenção Coletiva vigente. O sindicato orienta as empresas, divulga o calendário e recebe as solicitações de abertura.",
     pontos: [
       "Calendário de feriados nacionais e estaduais.",
       "Orientação sobre regras de funcionamento da categoria.",
-      "Comunicados do sindicato sobre datas especiais, como o Dia do Comerciário.",
+      "Solicitação de abertura em domingos e feriados enviada pelo site.",
     ],
-    link: "/feriados",
-    linkLabel: "Ver calendário de feriados",
+    link: "/domingos-e-feriados",
+    linkLabel: "Ver Domingos e Feriados",
   },
   {
     slug: "orientacao-as-empresas",

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, ExternalLink, FileText } from "lucide-react";
+import { MapPin, Phone, Mail, ExternalLink } from "lucide-react";
 import logo from "@/assets/logo-sindilojas-scc.png";
 import { NAV_LINKS, LINKS_UTEIS, SINDICATO, ENDERECO_COMPLETO, MAPA_LINK_URL } from "@/data/sindicato";
 
@@ -18,9 +18,6 @@ const Footer = () => {
               </div>
             </div>
             <p className="mt-5 text-sm leading-relaxed opacity-75">{SINDICATO.razaoSocial}.</p>
-            <p className="mt-3 flex items-center gap-2 text-xs opacity-60">
-              <FileText className="h-3.5 w-3.5" /> CNPJ {SINDICATO.cnpj}
-            </p>
           </div>
 
           <div>

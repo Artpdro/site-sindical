@@ -55,7 +55,6 @@ const QuemSomos = () => (
         <dl className="divide-y divide-border border-y border-ink">
           {[
             ["Razão social", SINDICATO.razaoSocial],
-            ["CNPJ", SINDICATO.cnpj],
             ["Fundação", SINDICATO.fundacao],
             ["Sede", `${SINDICATO.endereco.logradouro}, ${SINDICATO.endereco.bairro} – ${SINDICATO.endereco.cidade}/${SINDICATO.endereco.uf}`],
           ].map(([k, v]) => (

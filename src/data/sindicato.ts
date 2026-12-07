@@ -1,6 +1,6 @@
 /**
  * Dados institucionais do Sindilojas Santa Cruz do Capibaribe.
- * Fonte: cadastro público do CNPJ 11.867.031/0001-60 e comunicados públicos do sindicato.
+ * Fonte: cadastro público e comunicados do sindicato.
  * Centralize aqui qualquer atualização de contato/endereço — todo o site lê deste arquivo.
  */
 export const SINDICATO = {
@@ -8,7 +8,6 @@ export const SINDICATO = {
   nomeCurto: "Sindilojas Santa Cruz do Capibaribe",
   razaoSocial:
     "Sindicato das Empresas do Comércio de Bens e Serviços de Santa Cruz do Capibaribe – PE",
-  cnpj: "11.867.031/0001-60",
   fundacao: "16/04/2010",
   anoFundacao: 2010,
   baseTerritorial: "Santa Cruz do Capibaribe – PE",
@@ -42,7 +41,8 @@ export const NAV_LINKS = [
   { label: "O Sindicato", path: "/quem-somos" },
   { label: "Serviços", path: "/servicos" },
   { label: "Convenção Coletiva", path: "/convencao-coletiva" },
-  { label: "Feriados", path: "/feriados" },
+  { label: "Domingos e Feriados", path: "/domingos-e-feriados" },
+  { label: "Notícias", path: "/noticias" },
   { label: "Diretoria", path: "/diretoria" },
   { label: "Contato", path: "/contato" },
 ];

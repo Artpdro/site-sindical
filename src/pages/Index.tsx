@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LocationMap from "@/components/LocationMap";
+import NewsCard from "@/components/NewsCard";
+import { fetchPublishedNews } from "@/lib/newsApi";
 import ChevronMark from "@/components/ChevronMark";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-sindilojas-scc.png";
@@ -85,7 +88,7 @@ const PORTAIS = [
   { to: "/quem-somos", titulo: "O Sindicato", texto: "Quem somos, missão e dados da entidade." },
   { to: "/servicos", titulo: "Serviços", texto: "Como apoiamos as empresas do comércio." },
   { to: "/convencao-coletiva", titulo: "Convenção Coletiva", texto: "Regras e instrumentos da categoria." },
-  { to: "/feriados", titulo: "Feriados 2026", texto: "Calendário e funcionamento do comércio." },
+  { to: "/domingos-e-feriados", titulo: "Domingos e Feriados", texto: "Calendário e solicitação de abertura." },
   { to: "/diretoria", titulo: "Diretoria", texto: "Quem representa a categoria." },
   { to: "/contato", titulo: "Contato", texto: "Telefone, e-mail, endereço e mapa." },
 ];
@@ -120,6 +123,31 @@ const Portal = () => (
     </div>
   </section>
 );
+
+const UltimasNoticias = () => {
+  const { data } = useQuery({ queryKey: ["news", "latest"], queryFn: () => fetchPublishedNews(3) });
+  if (!data || data.length === 0) return null;
+  return (
+    <section className="border-t border-border py-20 md:py-28">
+      <div className="container">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow text-accent">Informativo</p>
+            <h2 className="mt-3 font-display text-3xl font-bold text-ink md:text-5xl">Últimas notícias</h2>
+          </div>
+          <Link to="/noticias" className="mono inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary hover:text-accent">
+            Ver todas <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {data.map((n) => (
+            <NewsCard key={n.id} news={n} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const Localizacao = () => (
   <section className="py-20 md:py-28" id="localizacao">
@@ -168,6 +196,7 @@ const Index = () => (
       <Hero />
       <Faixa />
       <Portal />
+      <UltimasNoticias />
       <Localizacao />
       <Chamada />
     </main>

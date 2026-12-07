@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Navigation, FileText } from "lucide-react";
+import { MapPin, Phone, Mail, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SINDICATO, ENDERECO_COMPLETO, MAPA_EMBED_URL, MAPA_LINK_URL } from "@/data/sindicato";
 
@@ -25,10 +25,6 @@ const LocationMap = () => (
             <Mail className="h-4 w-4 shrink-0 text-brass" />
             <span className="mono text-[13px]">{SINDICATO.email}</span>
           </a>
-        </li>
-        <li className="flex items-center gap-3 border-t border-white/15 pt-4">
-          <FileText className="h-4 w-4 shrink-0 text-brass" />
-          <span className="mono text-[13px] opacity-85">CNPJ {SINDICATO.cnpj}</span>
         </li>
       </ul>
       <Button asChild className="mt-8 w-full rounded-none bg-brass font-semibold text-ink hover:bg-brass/90">
