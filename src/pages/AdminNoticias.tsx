@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/lib/supabase";
 import { formatDate, type News } from "@/lib/news";
 import { removeCover } from "@/lib/newsAdminApi";
+import { NOTICIAS_DO_BANCO } from "@/lib/newsApi";
 
 const AdminNoticias = () => {
   const { toast } = useToast();
@@ -63,6 +64,13 @@ const AdminNoticias = () => {
           <Link to="/admin/noticias/nova"><Plus className="mr-2 h-4 w-4" />Nova notícia</Link>
         </Button>
       </div>
+
+      {!NOTICIAS_DO_BANCO && (
+        <p role="note" className="mt-6 border border-brass/60 bg-brass/10 p-4 text-sm text-ink">
+          O site está exibindo apenas as notícias fixas. As notícias cadastradas aqui só aparecem no site quando
+          <span className="mono"> VITE_NOTICIAS_DO_BANCO=true</span> estiver no <span className="mono">.env</span>.
+        </p>
+      )}
 
       <div className="mt-6 space-y-3">
         {isLoading && [0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse border border-border bg-card" />)}

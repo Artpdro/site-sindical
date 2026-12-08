@@ -12,7 +12,11 @@ cp .env.example .env     # preencha as duas variáveis do Supabase
 npm run dev
 ```
 
-Sem o `.env`, o site abre normalmente, mas notícias, envio de solicitações e login do painel ficam indisponíveis.
+Sem o `.env`, o site abre normalmente, mas o painel, o login e o envio de solicitações ficam indisponíveis.
+
+**Notícias (modo atual: fixas).** O site exibe somente as notícias de `src/data/noticiasIniciais.ts`, sem depender do
+Supabase. Para publicar outra, acrescente um item nesse arquivo e coloque a imagem em `public/imagens/noticias/`.
+Para voltar às notícias cadastradas no painel `/admin/noticias`, adicione `VITE_NOTICIAS_DO_BANCO=true` ao `.env`.
 
 ## Configurar o Supabase (uma vez)
 
@@ -28,7 +32,7 @@ Sem o `.env`, o site abre normalmente, mas notícias, envio de solicitações e 
    insert into public.admins (user_id)
    select id from auth.users where email = 'admin@exemplo.com';
    ```
-6. (Opcional) Publicar a primeira notícia, com o informativo dos feriados de novembro: no SQL Editor, execute
+6. (Só se for usar as notícias do painel, com `VITE_NOTICIAS_DO_BANCO=true`) Publicar a primeira notícia, com o informativo dos feriados de novembro: no SQL Editor, execute
    `supabase/migrations/002_noticia_feriados_novembro.sql`. Pode ser executado mais de uma vez sem duplicar, e a notícia
    depois é editada ou excluída em `/admin/noticias` como qualquer outra. A imagem de capa fica em `public/imagens/noticias/`.
 
