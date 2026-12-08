@@ -15,7 +15,7 @@ const NewsCard = ({ news }: { news: News }) => (
           src={news.cover_url}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
         <ChevronMark className="absolute -right-6 -top-4 h-[130%] text-white/15" />

@@ -28,6 +28,9 @@ Sem o `.env`, o site abre normalmente, mas notícias, envio de solicitações e 
    insert into public.admins (user_id)
    select id from auth.users where email = 'admin@exemplo.com';
    ```
+6. (Opcional) Publicar a primeira notícia, com o informativo dos feriados de novembro: no SQL Editor, execute
+   `supabase/migrations/002_noticia_feriados_novembro.sql`. Pode ser executado mais de uma vez sem duplicar, e a notícia
+   depois é editada ou excluída em `/admin/noticias` como qualquer outra. A imagem de capa fica em `public/imagens/noticias/`.
 
 ## Receber as solicitações por e-mail (uma vez)
 
