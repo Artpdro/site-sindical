@@ -1,4 +1,4 @@
--- Sindilojas Santa Cruz do Capibaribe – esquema inicial (notícias, administradores, solicitações)
+-- Sindilojas Santa Cruz do Capibaribe – esquema inicial (notícias e administradores)
 -- Execute no SQL Editor do Supabase (ou via supabase db push).
 
 -- ============ Administradores ============
@@ -57,39 +57,6 @@ create policy "news_public_read" on public.news
 -- Administradores: acesso total (cadastrar, editar, excluir, ver rascunhos).
 drop policy if exists "news_admin_all" on public.news;
 create policy "news_admin_all" on public.news
-  for all to authenticated
-  using (public.is_admin()) with check (public.is_admin());
-
--- ============ Solicitações de domingos e feriados ============
--- Sem CNPJ: a empresa é identificada pelo nome e pelos dados de contato.
-create table if not exists public.holiday_requests (
-  id uuid primary key default gen_random_uuid(),
-  company_name text not null check (char_length(company_name) between 2 and 200),
-  responsible_name text not null check (char_length(responsible_name) between 2 and 200),
-  phone text not null check (phone ~ '^[0-9]{10,11}$'),
-  email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and char_length(email) <= 200),
-  request_type text not null check (request_type in ('domingo','feriado')),
-  desired_date date not null,
-  notes text check (notes is null or char_length(notes) <= 1000),
-  status text not null default 'pending' check (status in ('pending','approved','rejected')),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-create index if not exists holiday_requests_status_idx on public.holiday_requests (status, created_at desc);
-alter table public.holiday_requests enable row level security;
-
-drop trigger if exists holiday_requests_touch on public.holiday_requests;
-create trigger holiday_requests_touch before update on public.holiday_requests
-  for each row execute function public.touch_updated_at();
-
--- Visitantes só podem INSERIR (sempre como pendente); nunca ler, alterar ou excluir.
-drop policy if exists "requests_public_insert" on public.holiday_requests;
-create policy "requests_public_insert" on public.holiday_requests
-  for insert to anon, authenticated
-  with check (status = 'pending');
-
-drop policy if exists "requests_admin_all" on public.holiday_requests;
-create policy "requests_admin_all" on public.holiday_requests
   for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 

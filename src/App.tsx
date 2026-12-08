@@ -17,7 +17,6 @@ import Noticias from "./pages/Noticias.tsx";
 import NoticiaDetalhe from "./pages/NoticiaDetalhe.tsx";
 import SolicitacaoDomingosFeriados from "./pages/SolicitacaoDomingosFeriados.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
-import AdminSolicitacoes from "./pages/AdminSolicitacoes.tsx";
 import AdminNoticias from "./pages/AdminNoticias.tsx";
 import AdminNewsForm from "./pages/AdminNewsForm.tsx";
 import { AuthProvider } from "./admin/AuthContext.tsx";
@@ -52,8 +51,7 @@ const App = () => (
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<ProtectedRoute />}>
             <Route element={<AdminLayout />}>
-              <Route index element={<Navigate to="solicitacoes" replace />} />
-              <Route path="solicitacoes" element={<AdminSolicitacoes />} />
+              <Route index element={<Navigate to="noticias" replace />} />
               <Route path="noticias" element={<AdminNoticias />} />
               <Route path="noticias/nova" element={<AdminNewsForm />} />
               <Route path="noticias/:id" element={<AdminNewsForm />} />

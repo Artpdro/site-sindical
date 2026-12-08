@@ -59,20 +59,14 @@ const SolicitacaoDomingosFeriados = () => {
 
     setSending(true);
     const d = parsed.data;
-    const { error } = await supabase.from("holiday_requests").insert({
-      company_name: d.company_name,
-      responsible_name: d.responsible_name,
-      phone: d.phone,
-      email: d.email,
-      request_type: d.request_type,
-      desired_date: d.desired_date,
-      notes: d.notes ?? null,
+    const { data: resp, error } = await supabase.functions.invoke("holiday-request", {
+      body: { ...d, notes: d.notes ?? "", website: form.website },
     });
     setSending(false);
 
-    // Só mostramos sucesso quando o banco confirmou o registro.
-    if (error) {
-      setSubmitError("Não foi possível registrar sua solicitação. Verifique os dados e tente novamente.");
+    // Só mostramos sucesso quando a função confirmou que o e-mail foi enviado.
+    if (error || !resp?.ok) {
+      setSubmitError("Não foi possível enviar sua solicitação agora. Verifique os dados e tente novamente, ou ligue para o sindicato.");
       return;
     }
     setSent({ company: d.company_name, type: d.request_type, date: d.desired_date });
@@ -85,18 +79,18 @@ const SolicitacaoDomingosFeriados = () => {
     <PageLayout
       eyebrow="Domingos e Feriados"
       title="Solicitar abertura"
-      subtitle="Empresas do comércio: registre aqui o pedido de funcionamento em domingos e feriados."
+      subtitle="Empresas do comércio: envie aqui o pedido de funcionamento em domingos e feriados."
     >
       <section className="py-12 md:py-16">
         <div className="container grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           {sent ? (
             <div role="status" className="border-2 border-emerald-600 bg-emerald-50 p-8">
               <CheckCircle2 className="h-10 w-10 text-emerald-700" />
-              <h2 className="mt-4 font-display text-2xl font-bold text-ink">Solicitação registrada</h2>
+              <h2 className="mt-4 font-display text-2xl font-bold text-ink">Solicitação enviada</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 O pedido de abertura em <strong className="text-foreground">{TYPE_LABEL[sent.type].toLowerCase()}</strong>
-                {" "}({dateParts(sent.date).full}) da empresa <strong className="text-foreground">{sent.company}</strong> foi recebido e
-                está com o status <strong className="text-amber-900">Pendente</strong>.
+                {" "}({dateParts(sent.date).full}) da empresa <strong className="text-foreground">{sent.company}</strong> foi enviado
+                ao sindicato por e-mail.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button className="rounded-none bg-ink hover:bg-primary" onClick={() => setSent(null)}>Enviar outra solicitação</Button>
@@ -195,8 +189,8 @@ const SolicitacaoDomingosFeriados = () => {
               <p className="eyebrow text-brass">Como funciona</p>
               <ol className="mt-4 space-y-4 text-sm text-primary-foreground/80">
                 <li className="flex gap-3"><span className="mono text-brass">01</span><span>Você preenche e envia o formulário.</span></li>
-                <li className="flex gap-3"><span className="mono text-brass">02</span><span>A solicitação fica registrada como <strong className="text-white">Pendente</strong>.</span></li>
-                <li className="flex gap-3"><span className="mono text-brass">03</span><span>O sindicato analisa e atualiza o status: Aprovada ou Recusada.</span></li>
+                <li className="flex gap-3"><span className="mono text-brass">02</span><span>O pedido chega por <strong className="text-white">e-mail</strong> ao sindicato.</span></li>
+                <li className="flex gap-3"><span className="mono text-brass">03</span><span>O sindicato analisa a solicitação.</span></li>
               </ol>
             </div>
             <div className="space-y-3 border-t border-white/15 pt-6 text-sm">

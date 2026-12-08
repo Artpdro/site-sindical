@@ -32,7 +32,7 @@ const DomingosFeriados = () => (
             <div>
               <h2 className="font-display text-xl font-bold text-ink">Solicitar abertura em domingos e feriados</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Empresas do comércio podem enviar a solicitação por aqui e acompanhar o retorno do sindicato.
+                Empresas do comércio podem enviar a solicitação por aqui; o pedido chega por e-mail ao sindicato.
               </p>
             </div>
           </div>

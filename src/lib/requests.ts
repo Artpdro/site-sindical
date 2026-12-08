@@ -1,49 +1,6 @@
 import { z } from "zod";
 
-export type RequestStatus = "pending" | "approved" | "rejected";
 export type RequestType = "domingo" | "feriado";
-
-export interface HolidayRequest {
-  id: string;
-  company_name: string;
-  responsible_name: string;
-  phone: string;
-  email: string;
-  request_type: RequestType;
-  desired_date: string; // yyyy-mm-dd
-  notes: string | null;
-  status: RequestStatus;
-  created_at: string;
-  updated_at: string;
-}
-
-/** Aparência de cada status (classes Tailwind completas, para o JIT enxergar). */
-export const STATUS_META: Record<
-  RequestStatus,
-  { label: string; plural: string; badge: string; bar: string; tile: string }
-> = {
-  pending: {
-    label: "Pendente",
-    plural: "Pendentes",
-    badge: "bg-amber-100 text-amber-900 border-amber-300",
-    bar: "bg-amber-500",
-    tile: "border-amber-400 bg-amber-50",
-  },
-  approved: {
-    label: "Aprovada",
-    plural: "Aprovadas",
-    badge: "bg-emerald-100 text-emerald-900 border-emerald-300",
-    bar: "bg-emerald-600",
-    tile: "border-emerald-300 bg-emerald-50",
-  },
-  rejected: {
-    label: "Recusada",
-    plural: "Recusadas",
-    badge: "bg-red-100 text-red-900 border-red-300",
-    bar: "bg-red-600",
-    tile: "border-red-300 bg-red-50",
-  },
-};
 
 export const TYPE_LABEL: Record<RequestType, string> = { domingo: "Domingo", feriado: "Feriado" };
 
@@ -67,18 +24,6 @@ export const dateParts = (iso: string) => {
     weekday: dt.toLocaleDateString("pt-BR", { weekday: "long" }),
     full: dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }),
   };
-};
-
-export const timeAgo = (iso: string) => {
-  const diff = Date.now() - new Date(iso).getTime();
-  const min = Math.floor(diff / 60000);
-  if (min < 1) return "agora há pouco";
-  if (min < 60) return `há ${min} min`;
-  const h = Math.floor(min / 60);
-  if (h < 24) return `há ${h} h`;
-  const d = Math.floor(h / 24);
-  if (d < 30) return `há ${d} ${d === 1 ? "dia" : "dias"}`;
-  return new Date(iso).toLocaleDateString("pt-BR");
 };
 
 const todayISO = () => {

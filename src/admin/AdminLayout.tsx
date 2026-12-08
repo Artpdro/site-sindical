@@ -1,36 +1,16 @@
 import { useEffect } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { Link, Outlet } from "react-router-dom";
 import { ExternalLink, LogOut } from "lucide-react";
 import logo from "@/assets/logo-sindilojas-scc.png";
 import { useAuth } from "@/admin/AuthContext";
-import { supabase } from "@/lib/supabase";
 
-/** Estrutura do painel: barra superior, abas (com contador de pendentes) e área de conteúdo. */
+/** Estrutura do painel de notícias: barra superior e área de conteúdo. */
 const AdminLayout = () => {
   const { signOut, session } = useAuth();
 
   useEffect(() => {
     document.title = "Painel | Sindilojas Santa Cruz do Capibaribe";
   }, []);
-
-  const { data: pendentes } = useQuery({
-    queryKey: ["admin-requests-pending-count"],
-    refetchInterval: 60_000,
-    queryFn: async () => {
-      const { count, error } = await supabase
-        .from("holiday_requests")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "pending");
-      if (error) throw error;
-      return count ?? 0;
-    },
-  });
-
-  const tab = ({ isActive }: { isActive: boolean }) =>
-    `relative inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-colors ${
-      isActive ? "bg-secondary text-ink" : "text-primary-foreground/75 hover:text-primary-foreground"
-    }`;
 
   return (
     <div className="min-h-screen bg-secondary">
@@ -53,17 +33,6 @@ const AdminLayout = () => {
             </button>
           </div>
         </div>
-        <nav className="container flex gap-1" aria-label="Seções do painel">
-          <NavLink to="/admin/solicitacoes" className={tab}>
-            Solicitações
-            {!!pendentes && (
-              <span className="mono min-w-[1.4rem] bg-amber-500 px-1.5 py-0.5 text-center text-[11px] font-bold text-ink" aria-label={`${pendentes} pendentes`}>
-                {pendentes}
-              </span>
-            )}
-          </NavLink>
-          <NavLink to="/admin/noticias" className={tab}>Notícias</NavLink>
-        </nav>
       </header>
       <main className="container py-8">
         <Outlet />
