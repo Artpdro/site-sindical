@@ -43,5 +43,16 @@ Não há link público para o painel: acesse digitando `/admin` (ou `/admin/logi
 `site.ts` (contato e logo), `diretoria.ts`, `feriados.ts`, `convencoes.ts`, `parceiros.ts`.
 Para a logo: coloque o arquivo em `public/` e defina `logoSrc` em `site.ts`.
 
-## Deploy
+## Deploy no Netlify
+O repositório já traz `netlify.toml` (build, redirecionamento SPA, cabeçalhos de segurança e `noindex` no `/admin`), `.nvmrc` (Node 22) e `.npmrc`.
+
+1. **Supabase primeiro** (veja acima): rode `001_init.sql` e `002_...sql`, desative o cadastro público, crie o admin e publique a função `holiday-request`.
+2. No Netlify: **Add new site > Import from Git**, escolha este repositório e a branch. Build e pasta já vêm do `netlify.toml` (`npm run build` / `dist`).
+3. **Site configuration > Environment variables**: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (use apenas a chave `anon`). Essas variáveis são lidas **no build**: depois de alterá-las, faça *Trigger deploy*.
+4. No Supabase, **Authentication > URL Configuration**: defina *Site URL* com o endereço do Netlify (ex.: `https://seu-site.netlify.app`) e adicione-o em *Redirect URLs*.
+5. Acesse `https://seu-site.netlify.app/admin` (não há link no site), entre com o usuário admin e gerencie as notícias.
+
+Outras hospedagens: configure o fallback de todas as rotas para `index.html` e as mesmas variáveis.
+
+## Deploy (genérico)
 Site SPA: configure fallback de todas as rotas para `index.html` e as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no provedor.
