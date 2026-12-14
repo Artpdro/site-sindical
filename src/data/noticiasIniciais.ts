@@ -1,4 +1,5 @@
 import type { News } from "@/lib/news";
+import { SINDICATO } from "@/data/sindicato";
 
 /**
  * Notícias fixas do site. Por enquanto são as ÚNICAS exibidas (lista, home e página da notícia),
@@ -18,7 +19,7 @@ export const NOTICIAS_INICIAIS: News[] = [
       "O informativo trata de dois feriados nacionais. Em 15 de novembro, data da Proclamação da República, o funcionamento do comércio é negociável, mediante autorização prévia junto ao Sindilojas e ao Sindecom.",
       "A mesma orientação vale para 20 de novembro, Dia da Consciência Negra. Também feriado nacional, a data tem funcionamento negociável, mediante autorização prévia junto aos dois sindicatos.",
       "O Sindilojas reforça a importância de que os empregadores solicitem a autorização com antecedência, garantindo o cumprimento das normas trabalhistas e das convenções coletivas.",
-      "O sindicato atende pelo telefone (81) 3731-2850 e pelo e-mail sindcomscc@yahoo.com.br. A página Domingos e Feriados deste site reúne o calendário de feriados e o formulário para solicitar abertura.",
+      `O sindicato atende pelo telefone ${SINDICATO.telefone} e pelo e-mail ${SINDICATO.email}. A página Domingos e Feriados deste site reúne o calendário de feriados e o formulário para solicitar abertura.`,
     ].join("\n\n"),
     cover_url: "/imagens/noticias/informativo-feriados-novembro-2026.jpg",
     category: "Domingos e Feriados",

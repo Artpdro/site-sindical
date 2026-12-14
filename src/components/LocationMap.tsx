@@ -6,8 +6,8 @@ import { SINDICATO, ENDERECO_COMPLETO, MAPA_EMBED_URL, MAPA_LINK_URL } from "@/d
 const LocationMap = () => (
   <div className="grid overflow-hidden border border-ink/20 shadow-card-hover lg:grid-cols-[390px_1fr]">
     <div className="relative bg-ink p-8 text-primary-foreground">
-      <p className="eyebrow text-brass">Sede · Centro</p>
-      <h3 className="mt-3 font-display text-3xl font-bold leading-tight">Rua Júlia Aragão, 249</h3>
+      <p className="eyebrow text-brass">Sede · {SINDICATO.endereco.bairro}</p>
+      <h3 className="mt-3 font-display text-3xl font-bold leading-tight">{SINDICATO.endereco.logradouro}</h3>
       <p className="mt-1 text-sm opacity-70">Santa Cruz do Capibaribe – PE</p>
       <ul className="mt-8 space-y-4 text-sm">
         <li className="flex items-start gap-3 border-t border-white/15 pt-4">

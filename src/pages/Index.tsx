@@ -158,7 +158,7 @@ const Localizacao = () => (
           <h2 className="mt-3 font-display text-3xl font-bold text-ink md:text-5xl">Onde estamos</h2>
         </div>
         <p className="max-w-sm text-sm text-muted-foreground">
-          Nossa sede fica no Centro de Santa Cruz do Capibaribe. Visite-nos ou fale com a equipe pelos canais ao lado.
+          Nossa sede fica em Santa Cruz do Capibaribe. Visite-nos ou fale com a equipe pelos canais ao lado.
         </p>
       </div>
       <motion.div {...fadeUp}>

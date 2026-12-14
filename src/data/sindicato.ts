@@ -1,6 +1,6 @@
 /**
  * Dados institucionais do Sindilojas Santa Cruz do Capibaribe.
- * Fonte: cadastro público e comunicados do sindicato.
+ * Fonte: ficha preenchida pela entidade (08/12/2026), cadastro público e comunicados do sindicato.
  * Centralize aqui qualquer atualização de contato/endereço — todo o site lê deste arquivo.
  */
 export const SINDICATO = {
@@ -14,15 +14,17 @@ export const SINDICATO = {
   categoria: "Sindicato patronal do comércio de bens e serviços",
 
   endereco: {
-    logradouro: "Rua Júlia Aragão, 249",
-    bairro: "Centro",
+    logradouro: "Rua Júlia Aragão, 237",
+    bairro: "Bairro Novo",
     cidade: "Santa Cruz do Capibaribe",
     uf: "PE",
   },
 
-  telefone: "(81) 3731-2850",
-  telefoneHref: "tel:+558137312850",
-  email: "sindcomscc@yahoo.com.br",
+  telefone: "(81) 99606-5684",
+  telefoneHref: "tel:+5581996065684",
+  email: "sindilojasscc@outlook.com",
+  emailSecundario: "sindilojasstacruz@gmail.com",
+  instagram: { usuario: "sindilojassantacruz", url: "https://www.instagram.com/sindilojassantacruz/" },
 } as const;
 
 export const ENDERECO_COMPLETO = `${SINDICATO.endereco.logradouro}, ${SINDICATO.endereco.bairro}, ${SINDICATO.endereco.cidade} – ${SINDICATO.endereco.uf}`;

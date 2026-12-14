@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import LocationMap from "@/components/LocationMap";
 import { SINDICATO, ENDERECO_COMPLETO } from "@/data/sindicato";
@@ -7,6 +7,8 @@ const itens = [
   { icon: MapPin, label: "Endereço", value: ENDERECO_COMPLETO, href: undefined },
   { icon: Phone, label: "Telefone", value: SINDICATO.telefone, href: SINDICATO.telefoneHref },
   { icon: Mail, label: "E-mail", value: SINDICATO.email, href: `mailto:${SINDICATO.email}` },
+  { icon: Mail, label: "E-mail", value: SINDICATO.emailSecundario, href: `mailto:${SINDICATO.emailSecundario}` },
+  { icon: Instagram, label: "Instagram", value: `@${SINDICATO.instagram.usuario}`, href: SINDICATO.instagram.url },
 ];
 
 const Contato = () => (
@@ -23,9 +25,9 @@ const Contato = () => (
               </>
             );
             return i.href ? (
-              <a key={i.label} href={i.href} className="border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-card-hover">{body}</a>
+              <a key={i.label + i.value} href={i.href} target={i.href.startsWith("http") ? "_blank" : undefined} rel={i.href.startsWith("http") ? "noopener noreferrer" : undefined} className="border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-card-hover">{body}</a>
             ) : (
-              <div key={i.label} className="border border-border bg-card p-6 shadow-card">{body}</div>
+              <div key={i.label + i.value} className="border border-border bg-card p-6 shadow-card">{body}</div>
             );
           })}
         </div>

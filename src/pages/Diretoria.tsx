@@ -1,4 +1,3 @@
-import { UserRound } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { SINDICATO } from "@/data/sindicato";
 
@@ -12,14 +11,43 @@ const presidente: Membro = {
 };
 
 /**
- * Demais cargos: ficam em branco até o sindicato informar os nomes.
- * Para preencher, escreva o nome (e, se houver, a foto em public/imagens/diretoria) no cargo correspondente.
+ * Demais membros, conforme a ficha preenchida pela entidade (08/12/2026).
+ * Para incluir a foto de alguém, coloque o arquivo em public/imagens/diretoria e preencha "foto".
  */
-const demais: Membro[] = [
-  { role: "Vice-Presidente", name: "" },
-  { role: "Secretário", name: "" },
-  { role: "Tesoureiro", name: "" },
+const grupos: { titulo: string; membros: Membro[] }[] = [
+  {
+    titulo: "Diretoria",
+    membros: [
+      { role: "Vice-Presidente", name: "José Adolfo de Albertins Belém" },
+      { role: "Diretor Secretário", name: "Janilton Allan Maia Carneiro" },
+      { role: "Diretor Tesoureiro", name: "Maria Lucia do Nascimento" },
+      { role: "1º Suplente", name: "Sandra Maria Pereira de Souza" },
+      { role: "2º Suplente", name: "Nila Lúcia e Silva" },
+    ],
+  },
+  {
+    titulo: "Conselho Fiscal",
+    membros: [
+      { role: "1º Conselheiro", name: "Nunes Paulino" },
+      { role: "2º Conselheiro", name: "Isac Teodoro Aragão" },
+      { role: "3º Conselheiro", name: "José Climerio Neto" },
+    ],
+  },
+  {
+    titulo: "Suplentes do Conselho Fiscal",
+    membros: [
+      { role: "Suplente", name: "José Ailton de Lima" },
+      { role: "Suplente", name: "José Ronaldo da Silva" },
+      { role: "Suplente", name: "João Carlos de Morae" },
+    ],
+  },
 ];
+
+/** Iniciais (primeiro e último nome) para o quadrado de quem ainda não tem foto. */
+const iniciais = (nome: string) => {
+  const p = nome.split(" ").filter((w) => w.length > 2);
+  return (p[0]?.[0] ?? "") + (p.length > 1 ? p[p.length - 1][0] : "");
+};
 
 const Diretoria = () => (
   <PageLayout eyebrow="Institucional" title="Diretoria" subtitle="Composição da diretoria do Sindilojas Santa Cruz do Capibaribe.">
@@ -40,27 +68,29 @@ const Diretoria = () => (
           </div>
         </article>
 
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {demais.map((m) => (
-            <li key={m.role} className="flex items-center gap-4 border border-border bg-card p-4 shadow-card">
-              {m.foto ? (
-                <img src={m.foto} alt={m.name} width={56} height={56} className="h-14 w-14 shrink-0 border border-border object-cover object-top" />
-              ) : (
-                <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center border border-border bg-secondary text-muted-foreground/60">
-                  <UserRound className="h-6 w-6" />
-                </span>
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="eyebrow text-accent">{m.role}</p>
-                {m.name ? (
-                  <p className="mt-1 font-semibold">{m.name}</p>
-                ) : (
-                  <span className="mt-3 block h-px w-full bg-border" aria-label="Nome não informado" role="img" />
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+        {grupos.map((g) => (
+          <div key={g.titulo} className="mt-12">
+            <h2 className="font-display text-xl font-bold text-ink">{g.titulo}</h2>
+            <div className="mt-2 h-0.5 w-12 bg-brass" />
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {g.membros.map((m) => (
+                <li key={m.role + m.name} className="flex items-center gap-4 border border-border bg-card p-4 shadow-card">
+                  {m.foto ? (
+                    <img src={m.foto} alt={m.name} width={56} height={56} className="h-14 w-14 shrink-0 border border-border object-cover object-top" />
+                  ) : (
+                    <span aria-hidden="true" className="mono flex h-14 w-14 shrink-0 items-center justify-center border border-border bg-secondary text-sm font-semibold text-primary">
+                      {iniciais(m.name)}
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="eyebrow text-accent">{m.role}</p>
+                    <p className="mt-1 font-semibold leading-snug">{m.name}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   </PageLayout>

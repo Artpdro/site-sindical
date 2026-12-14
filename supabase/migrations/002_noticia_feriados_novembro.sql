@@ -17,7 +17,7 @@ A mesma orientação vale para 20 de novembro, Dia da Consciência Negra. També
 
 O Sindilojas reforça a importância de que os empregadores solicitem a autorização com antecedência, garantindo o cumprimento das normas trabalhistas e das convenções coletivas.
 
-O sindicato atende pelo telefone (81) 3731-2850 e pelo e-mail sindcomscc@yahoo.com.br. A página Domingos e Feriados deste site reúne o calendário de feriados e o formulário para solicitar abertura.',
+O sindicato atende pelo telefone (81) 99606-5684 e pelo e-mail sindilojasscc@outlook.com. A página Domingos e Feriados deste site reúne o calendário de feriados e o formulário para solicitar abertura.',
   '/imagens/noticias/informativo-feriados-novembro-2026.jpg',
   'Domingos e Feriados',
   'published',

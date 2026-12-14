@@ -73,7 +73,7 @@ export const SERVICOS: Servico[] = [
     pontos: [
       "Atendimento por telefone e e-mail.",
       "Esclarecimento de dúvidas de empresários e contadores.",
-      "Atendimento presencial na sede, no Centro de Santa Cruz do Capibaribe.",
+      "Atendimento presencial na sede, em Santa Cruz do Capibaribe.",
     ],
     link: "/contato",
     linkLabel: "Falar com o sindicato",
