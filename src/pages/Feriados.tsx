@@ -5,6 +5,7 @@ import {
   CalendarDays, ExternalLink, FileText, CalendarCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SectionDocButtons from "@/components/SectionDocButtons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type Feriado = {
@@ -255,17 +256,15 @@ const Feriados = () => {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   Baixe o documento oficial com todos os feriados nacionais, estaduais e municipais de 2026.
                 </p>
-                <Button variant="outline" className="mt-6 w-full" size="lg" asChild>
-                  <a
-                    href="https://www.sindnorte.com.br/_files/ugd/6d1098_f0a2a30bec004705ae402142ba80c065.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FileText className="mr-2 h-4 w-4" />
-                    Baixar PDF Completo
-                    <ExternalLink className="ml-2 h-3.5 w-3.5" />
-                  </a>
-                </Button>
+                <div className="mt-6 space-y-2">
+                  <SectionDocButtons
+                    section="feriados"
+                    label="Baixar PDF Completo"
+                    fallbackUrl="https://www.sindnorte.com.br/_files/ugd/6d1098_f0a2a30bec004705ae402142ba80c065.pdf"
+                    size="lg"
+                    className="w-full"
+                  />
+                </div>
               </motion.div>
             </div>
 

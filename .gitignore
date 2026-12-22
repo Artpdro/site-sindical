@@ -1,0 +1,14 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# Backend — nunca versionar segredos nem dados enviados
+public/api/config.php
+public/api/storage/*
+!public/api/storage/.htaccess
+!public/api/storage/.gitkeep
+public/uploads/documents/*
+public/uploads/news/*
+!public/uploads/documents/.gitkeep
+!public/uploads/news/.gitkeep

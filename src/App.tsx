@@ -19,6 +19,8 @@ import ConvencaoColetiva from "./pages/ConvencaoColetiva.tsx";
 import AberturaFeriados from "./pages/AberturaFeriados.tsx";
 import Feriados from "./pages/Feriados.tsx";
 import Diretoria from "./pages/Diretoria.tsx";
+import NoticiaDetalhe from "./pages/NoticiaDetalhe.tsx";
+import Admin from "./pages/Admin.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -36,6 +38,8 @@ const App = () => (
           <Route path="/servicos" element={<Servicos />} />
           <Route path="/convenios" element={<Convenios />} />
           <Route path="/noticias" element={<Noticias />} />
+          <Route path="/noticias/:id" element={<NoticiaDetalhe />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/alvara-bombeiros" element={<AlvaraBombeiros />} />
           <Route path="/associar-se" element={<AssociarSe />} />

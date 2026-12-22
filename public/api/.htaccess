@@ -1,0 +1,12 @@
+Options -Indexes
+
+# Arquivos internos nunca podem ser abertos pelo navegador
+<FilesMatch "^(bootstrap|seed|config|config\.example)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(json|sqlite|log|md)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

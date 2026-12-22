@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import SectionDocButtons from "@/components/SectionDocButtons";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Handshake, FileText, Clock, Building2, Shield, GraduationCap, Scale, CreditCard, Phone, Mail, ArrowRight } from "lucide-react";
@@ -104,12 +105,13 @@ const AssociarSe = () => {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="https://www.sindnorte.com.br/_files/ugd/6d1098_ddf9fc5ad0664be4b704a2e21d6894b0.pdf" target="_blank" rel="noopener noreferrer">
-                  <FileText className="mr-2 h-4 w-4" />
-                  Baixar Formulário
-                </a>
-              </Button>
+              <SectionDocButtons
+                section="associar-se"
+                label="Baixar Formulário"
+                fallbackUrl="https://www.sindnorte.com.br/_files/ugd/6d1098_ddf9fc5ad0664be4b704a2e21d6894b0.pdf"
+                size="lg"
+                trailingIcon={false}
+              />
             </div>
           </div>
         </section>

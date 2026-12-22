@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { CalendarCheck, ExternalLink, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import HolidayRequestForm from "@/components/HolidayRequestForm";
 
 const AberturaFeriados = () => {
   return (
@@ -43,14 +44,22 @@ const AberturaFeriados = () => {
               </div>
             </div>
 
-            <div className="mt-8 text-center">
+            <div className="mt-8">
+              <h3 className="font-display text-lg font-bold text-foreground">Preencha a solicitação</h3>
+              <p className="mt-1 mb-5 text-sm text-muted-foreground">
+                Os dados serão enviados diretamente ao SINDNORTE. Campos marcados com * são obrigatórios.
+              </p>
+              <HolidayRequestForm />
+            </div>
+
+            <div className="mt-10 border-t border-border pt-8 text-center">
               <h3 className="font-display text-base font-bold text-foreground">
-                Acesse o formulário de solicitação
+                Prefere usar o sistema online?
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Clique no botão abaixo para acessar o sistema de solicitação.
+                Você também pode acessar o sistema de solicitação anterior.
               </p>
-              <Button size="lg" className="mt-5" asChild>
+              <Button size="lg" variant="outline" className="mt-5" asChild>
                 <a href="https://repis.bubbleapps.io/version-test/abertfer" target="_blank" rel="noopener noreferrer">
                   <CalendarCheck className="mr-2 h-4 w-4" />
                   Solicitar Abertura em Feriados

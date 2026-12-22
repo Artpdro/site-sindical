@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import SectionDocButtons from "@/components/SectionDocButtons";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Building2, ExternalLink, FileText, Search, CheckCircle } from "lucide-react";
@@ -74,13 +75,12 @@ const Repis = () => {
                         <ExternalLink className="ml-auto h-3.5 w-3.5" />
                       </a>
                     </Button>
-                    <Button variant="outline" className="w-full" asChild>
-                      <a href="https://www.sindnorte.com.br/_files/ugd/6d1098_a2b275a837cf415b817392ca9f306b9d.pdf" target="_blank" rel="noopener noreferrer">
-                        <FileText className="mr-2 h-4 w-4" />
-                        Baixar Formulário
-                        <ExternalLink className="ml-auto h-3.5 w-3.5" />
-                      </a>
-                    </Button>
+                    <SectionDocButtons
+                      section="repis"
+                      label="Baixar Formulário"
+                      fallbackUrl="https://www.sindnorte.com.br/_files/ugd/6d1098_a2b275a837cf415b817392ca9f306b9d.pdf"
+                      className="w-full"
+                    />
                   </div>
                 </div>
               </motion.div>
