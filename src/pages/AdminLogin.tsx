@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, useNavigate, Link } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 const AdminLogin = () => {
   const { signIn, session, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +35,7 @@ const AdminLogin = () => {
     const err = await signIn(email.trim(), password);
     setBusy(false);
     if (err) setError(err);
-    else navigate("/admin", { replace: true });
+    else if (pathname === "/admin/login") navigate("/admin", { replace: true });
   };
 
   return (

@@ -11,6 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { isValidCnpj, maskCnpj, maskPhone, onlyDigits } from "@/lib/validators";
+import { site } from "@/data/site";
 
 const todayIso = () => {
   const d = new Date();
@@ -36,8 +37,22 @@ const schema = z.object({
 
 type Values = z.infer<typeof schema>;
 
+/** Traduz a resposta da Edge Function em uma mensagem clara para o visitante. */
+async function mensagemDeErro(error: unknown, data: { error?: string } | null): Promise<string> {
+  let code = data?.error;
+  const ctx = (error as { context?: Response } | null)?.context;
+  if (!code && ctx && typeof ctx.json === "function") {
+    try { code = (await ctx.json())?.error; } catch { /* resposta sem JSON */ }
+  }
+  if (code === "invalid_data") return "Alguns dados parecem inválidos. Confira CNPJ, telefone, e-mail e data.";
+  if (code === "invalid_date") return "A data escolhida não é válida (não pode estar no passado e, para domingo, precisa ser um domingo).";
+  if (code === "rate_limited") return "Muitas solicitações em pouco tempo para este CNPJ. Tente novamente mais tarde.";
+  if (error && !ctx) return "Sem conexão com o servidor. Verifique sua internet e tente novamente.";
+  return "Não foi possível registrar sua solicitação. Tente novamente em instantes ou entre em contato por telefone.";
+}
+
 const SolicitacaoDomingosFeriados = () => {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<null | { emailSent: boolean }>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const honeypot = useRef<HTMLInputElement>(null);
 
@@ -67,10 +82,11 @@ const SolicitacaoDomingosFeriados = () => {
     });
     // Só confirma sucesso se o registro foi realmente gravado.
     if (error || !data?.ok) {
-      setSubmitError("Não foi possível registrar sua solicitação. Verifique os dados e tente novamente.");
+      setSubmitError(await mensagemDeErro(error, data));
       return;
     }
-    setSent(true);
+    // Gravado; "emailSent" diz se o aviso por e-mail ao sindicato saiu de fato.
+    setSent({ emailSent: data.emailSent === true });
     form.reset();
   };
 
@@ -89,11 +105,15 @@ const SolicitacaoDomingosFeriados = () => {
           </div>
 
           {sent ? (
-            <div role="status" className="mt-8 border border-success/40 bg-success/10 p-8 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-success" />
-              <h2 className="mt-3 font-display text-lg font-bold text-foreground">Solicitação registrada</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Recebemos os dados da sua empresa. Em breve entraremos em contato.</p>
-              <Button className="mt-5" variant="outline" onClick={() => setSent(false)}>Fazer nova solicitação</Button>
+            <div role="status" className={`mt-8 border p-8 text-center ${sent.emailSent ? "border-success/40 bg-success/10" : "border-amber-500/50 bg-amber-50"}`}>
+              {sent.emailSent ? <CheckCircle2 className="mx-auto h-10 w-10 text-success" /> : <TriangleAlert className="mx-auto h-10 w-10 text-amber-600" />}
+              <h2 className="mt-3 font-display text-lg font-bold text-foreground">{sent.emailSent ? "Solicitação enviada com sucesso" : "Solicitação registrada"}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {sent.emailSent
+                  ? "Recebemos os dados da sua empresa e o Sindilojas Garanhuns foi avisado por e-mail. Em breve entraremos em contato."
+                  : `Sua solicitação foi registrada, mas não conseguimos enviar o aviso por e-mail ao sindicato neste momento. Para agilizar, entre em contato pelo telefone ${site.contact.phones[0] ?? ""}.`}
+              </p>
+              <Button className="mt-5" variant="outline" onClick={() => setSent(null)}>Fazer nova solicitação</Button>
             </div>
           ) : (
             <Form {...form}>

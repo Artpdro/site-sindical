@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, Pencil, Trash2, Eye, EyeOff, LogOut, ExternalLink } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, LogOut, ExternalLink, FileText, Newspaper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import DocumentsManager from "@/components/admin/DocumentsManager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -21,6 +23,8 @@ const AdminDashboard = () => {
   const { toast } = useToast();
   const qc = useQueryClient();
   const [toDelete, setToDelete] = useState<News | null>(null);
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("aba") === "documentos" ? "documentos" : "noticias";
 
   useEffect(() => { document.title = "Painel | Sindilojas Garanhuns"; }, []);
 
@@ -70,6 +74,15 @@ const AdminDashboard = () => {
       </header>
 
       <main className="container py-8">
+        <Tabs value={tab} onValueChange={(v) => setParams(v === "documentos" ? { aba: "documentos" } : {}, { replace: true })}>
+          <TabsList>
+            <TabsTrigger value="noticias"><Newspaper className="mr-2 h-4 w-4" />Notícias</TabsTrigger>
+            <TabsTrigger value="documentos"><FileText className="mr-2 h-4 w-4" />Documentos</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="documentos" className="mt-6"><DocumentsManager /></TabsContent>
+
+          <TabsContent value="noticias" className="mt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-foreground">Notícias</h1>
@@ -115,6 +128,8 @@ const AdminDashboard = () => {
             </TableBody>
           </Table>
         </div>
+          </TabsContent>
+        </Tabs>
       </main>
 
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>

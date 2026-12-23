@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { anosFeriados, feriadosDoAno, type Feriado } from "@/data/feriados";
+import DocumentList from "@/components/DocumentList";
+import { useSectionDocuments } from "@/hooks/use-documents";
 
 const diaSemana = (iso: string) => {
   const s = new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { weekday: "long" });
@@ -43,6 +45,7 @@ const FeriadoTable = ({ feriados }: { feriados: Feriado[] }) => (
 );
 
 const Feriados = () => {
+  const { data: docsFeriados } = useSectionDocuments("feriados");
   const atual = new Date().getFullYear();
   const padrao = String(anosFeriados.includes(atual) ? atual : anosFeriados[0]);
 
@@ -108,6 +111,13 @@ const Feriados = () => {
                 Feriados municipais conforme a Lei Municipal nº 4.752/2021 (que revisou a Lei nº 3.946/2013). Corpus Christi e Sexta-Feira da Paixão são datas móveis, calculadas a partir da Páscoa. Demais datas, como as previstas em convenção coletiva, serão divulgadas pelo Sindilojas Garanhuns – Sindicato do Comércio da cidade de Garanhuns.
               </p>
             </motion.div>
+
+            {docsFeriados && docsFeriados.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-display text-xl font-bold text-foreground">Documentos</h2>
+                <div className="mt-4"><DocumentList section="feriados" emptyTitle="" /></div>
+              </div>
+            )}
           </div>
         </section>
       </main>
