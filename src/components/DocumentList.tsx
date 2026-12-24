@@ -19,7 +19,7 @@ const DocumentList = ({ section, emptyTitle }: { section: DocumentSection; empty
         <li key={d.id} className="flex flex-col gap-3 border border-border bg-card p-4 shadow-card sm:flex-row sm:items-center">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-primary/10 text-primary"><FileText className="h-5 w-5" /></div>
           <div className="flex-1">
-            <h3 className="font-display text-sm font-semibold text-card-foreground">{d.title}</h3>
+            <h4 className="font-display text-sm font-semibold text-card-foreground">{d.title}</h4>
             {(d.description || d.file_size) && (
               <p className="text-xs text-muted-foreground">{[d.description, formatBytes(d.file_size)].filter(Boolean).join(" – ")}</p>
             )}

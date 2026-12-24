@@ -6,7 +6,7 @@ export const DOCUMENTS_BUCKET = "documents";
 
 /** Conteúdo estático (src/data/convencoes.ts): usado SOMENTE se o banco estiver indisponível. */
 const fallback = (section: DocumentSection): DocumentRow[] =>
-  (section === "cct" || section === "aditivo" || section === "complementar" ? estaticos[section] : []).map((d) => ({
+  (section === "feriados" ? [] : estaticos[section]).map((d) => ({
     id: `static-${d.id}`, section, title: d.titulo,
     description: [d.vigencia, d.descricao].filter(Boolean).join(" – ") || null,
     file_url: d.url, file_path: null, file_name: null, file_size: null, mime: "application/pdf",

@@ -15,7 +15,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { createDocument, deleteDocument, listAllDocuments, updateDocument } from "@/lib/documentsApi";
 import {
-  DOCUMENT_ACCEPT, DOCUMENT_SECTIONS, MAX_DOCUMENT_BYTES, formatBytes, validateDocumentFile,
+  DOCUMENT_ACCEPT, DOCUMENT_SECTIONS, MAX_DOCUMENT_BYTES, formatBytes, sectionFullLabel, validateDocumentFile,
   type DocumentRow, type DocumentSection,
 } from "@/lib/documents";
 
@@ -59,7 +59,7 @@ const DocumentsManager = () => {
           <SelectContent>
             <SelectItem value="all">Todas as seções ({data?.length ?? 0})</SelectItem>
             {DOCUMENT_SECTIONS.map((s) => (
-              <SelectItem key={s.key} value={s.key}>{s.page} — {s.label} ({data?.filter((d) => d.section === s.key).length ?? 0})</SelectItem>
+              <SelectItem key={s.key} value={s.key}>{s.page} — {sectionFullLabel(s)} ({data?.filter((d) => d.section === s.key).length ?? 0})</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -76,7 +76,7 @@ const DocumentsManager = () => {
               <p className="break-words font-medium text-card-foreground">{d.title}</p>
               {d.description && <p className="mt-0.5 text-sm text-muted-foreground">{d.description}</p>}
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <Badge variant="secondary">{sectionLabel(d.section)?.page} · {sectionLabel(d.section)?.label}</Badge>
+                <Badge variant="secondary">{sectionLabel(d.section)?.page} · {sectionLabel(d.section) ? sectionFullLabel(sectionLabel(d.section)!) : d.section}</Badge>
                 {d.file_size ? <Badge variant="outline">{formatBytes(d.file_size)}</Badge> : null}
                 {d.file_name && <span className="truncate">{d.file_name}</span>}
                 <span>Atualizado em {dateBr(d.updated_at)}</span>
@@ -169,7 +169,7 @@ const DocumentDialog = ({ doc, defaultSection, onClose, onSaved }: { doc: Docume
             <Select value={section} onValueChange={(v) => setSection(v as DocumentSection)}>
               <SelectTrigger><SelectValue placeholder="Selecione onde será exibido" /></SelectTrigger>
               <SelectContent>
-                {DOCUMENT_SECTIONS.map((s) => <SelectItem key={s.key} value={s.key}>{s.page} — {s.label}</SelectItem>)}
+                {DOCUMENT_SECTIONS.map((s) => <SelectItem key={s.key} value={s.key}>{s.page} — {sectionFullLabel(s)}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>

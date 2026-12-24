@@ -1,12 +1,29 @@
-export type DocumentSection = "cct" | "aditivo" | "complementar" | "feriados";
+export type DocumentSection =
+  | "cct-comercio" | "aditivo-comercio"
+  | "cct-supermercado" | "aditivo-supermercado"
+  | "complementar" | "feriados";
+
+export interface SectionInfo {
+  key: DocumentSection;
+  label: string;
+  page: string;
+  empty: string;
+  /** Agrupamento exibido na página de Convenções Coletivas (ex.: Comércio, Supermercados). */
+  group?: string;
+}
 
 /** Seções do site que recebem documentos. A chave é a mesma da coluna documents.section. */
-export const DOCUMENT_SECTIONS: { key: DocumentSection; label: string; page: string; empty: string }[] = [
-  { key: "cct", label: "Convenções Coletivas de Trabalho (CCT)", page: "Convenções Coletivas", empty: "Nenhuma convenção coletiva disponível no momento." },
-  { key: "aditivo", label: "Termos Aditivos", page: "Convenções Coletivas", empty: "Nenhum termo aditivo disponível no momento." },
+export const DOCUMENT_SECTIONS: SectionInfo[] = [
+  { key: "cct-comercio", group: "Comércio", label: "Convenção Coletiva de Trabalho (CCT)", page: "Convenções Coletivas", empty: "Nenhuma convenção coletiva do comércio disponível no momento." },
+  { key: "aditivo-comercio", group: "Comércio", label: "Termos Aditivos", page: "Convenções Coletivas", empty: "Nenhum termo aditivo do comércio disponível no momento." },
+  { key: "cct-supermercado", group: "Supermercados", label: "Convenção Coletiva de Trabalho (CCT)", page: "Convenções Coletivas", empty: "Nenhuma convenção coletiva de supermercados disponível no momento." },
+  { key: "aditivo-supermercado", group: "Supermercados", label: "Termos Aditivos", page: "Convenções Coletivas", empty: "Nenhum termo aditivo de supermercados disponível no momento." },
   { key: "complementar", label: "Documentos Complementares", page: "Convenções Coletivas", empty: "Nenhum documento complementar disponível no momento." },
   { key: "feriados", label: "Documentos de Feriados", page: "Feriados", empty: "" },
 ];
+
+/** Nome completo da seção, usado no painel e em listagens (ex.: "Comércio – Termos Aditivos"). */
+export const sectionFullLabel = (s: Pick<SectionInfo, "group" | "label">) => (s.group ? `${s.group} – ${s.label}` : s.label);
 
 export interface DocumentRow {
   id: string;

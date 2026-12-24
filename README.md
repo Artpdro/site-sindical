@@ -11,7 +11,7 @@ npm run dev
 
 ## Configuração do Supabase
 1. Crie um projeto em supabase.com e copie **Project URL** e **anon key** para o `.env` (nunca use a `service_role` no frontend).
-2. No **SQL Editor**, execute, nesta ordem: `001_init.sql` (tabelas, RLS, bucket de imagens), `002_holiday_requests_via_function.sql` e `003_documents_and_admin.sql` (documentos, bucket de arquivos e importação do conteúdo que já existia no site: CCT 2026/2027 e notícia do Seminário Pós NRF). Todas podem ser executadas mais de uma vez.
+2. No **SQL Editor**, execute, nesta ordem: `001_init.sql` (tabelas, RLS, bucket de imagens), `002_holiday_requests_via_function.sql`, `003_documents_and_admin.sql` (documentos, bucket de arquivos e importação do conteúdo que já existia no site: CCT 2026/2027 e notícia do Seminário Pós NRF) e `004_cct_comercio_supermercados.sql` (separa as Convenções Coletivas em Comércio e Supermercados, cada uma com seus Termos Aditivos, e importa os PDFs de `public/documentos`). Todas podem ser executadas mais de uma vez.
 3. **Authentication > Providers > Email**: desative **Allow new users to sign up** (não há cadastro público).
 4. **Authentication > Users > Add user**: crie o administrador (e-mail + senha forte, Auto Confirm).
 5. Autorize-o como admin no SQL Editor:
@@ -34,7 +34,7 @@ A função **sempre grava a solicitação antes** de tentar o e-mail e informa s
 - Para criar novas seções de documentos, inclua a chave em `DOCUMENT_SECTIONS` (`src/lib/documents.ts`) e na restrição `documents_section_check` do banco.
 
 ## Conteúdo estático (contingência)
-`src/data/noticias.ts` e `src/data/convencoes.ts` só são exibidos se o Supabase não estiver configurado ou estiver fora do ar. Com o banco ativo, vale somente o que está no banco, então o que o admin excluir não reaparece. A migração 003 importa esse conteúdo para o banco para que possa ser gerenciado.
+`src/data/noticias.ts` e `src/data/convencoes.ts` só são exibidos se o Supabase não estiver configurado ou estiver fora do ar. Com o banco ativo, vale somente o que está no banco, então o que o admin excluir não reaparece. As migrações 003 e 004 importam esse conteúdo para o banco para que possa ser gerenciado.
 
 ## Acesso administrativo
 Não há link público para o painel: acesse digitando `/admin` (ou `/admin/login`) na URL do site.
