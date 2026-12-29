@@ -6,10 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Brand from "@/components/Brand";
 import { useAuth } from "@/admin/AuthContext";
-import { isSupabaseConfigured } from "@/lib/supabase";
 
 const AdminLogin = () => {
-  const { signIn, session, isAdmin, loading } = useAuth();
+  const { signIn, isAdmin, loading, unavailable } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [email, setEmail] = useState("");
@@ -26,7 +25,7 @@ const AdminLogin = () => {
     return () => { meta.remove(); };
   }, []);
 
-  if (!loading && session && isAdmin) return <Navigate to="/admin" replace />;
+  if (!loading && isAdmin) return <Navigate to="/admin" replace />;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,9 +44,9 @@ const AdminLogin = () => {
         <div className="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-foreground">
           <Lock className="h-4 w-4" /> Área administrativa
         </div>
-        {!isSupabaseConfigured && (
+        {unavailable && (
           <p role="alert" className="mt-4 border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
-            Supabase não configurado. Defina as variáveis do arquivo .env (veja .env.example).
+            Servidor indisponível no momento. Tente novamente em instantes.
           </p>
         )}
         <form onSubmit={submit} className="mt-6 space-y-4">
@@ -60,7 +59,7 @@ const AdminLogin = () => {
             <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-          <Button type="submit" className="w-full" disabled={busy || !isSupabaseConfigured}>{busy ? "Entrando…" : "Entrar"}</Button>
+          <Button type="submit" className="w-full" disabled={busy || unavailable}>{busy ? "Entrando…" : "Entrar"}</Button>
         </form>
         <Link to="/" className="mt-4 block text-center text-xs text-muted-foreground hover:text-primary">← Voltar ao site</Link>
       </div>

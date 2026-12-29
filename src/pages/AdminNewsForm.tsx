@@ -8,9 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/lib/supabase";
-import { NEWS_CATEGORIES, slugify, type News } from "@/lib/news";
-import { uploadCover, removeCover } from "@/lib/newsAdminApi";
+import { NEWS_CATEGORIES } from "@/lib/news";
+import { getAdminNews, saveNews, uploadCover } from "@/lib/newsAdminApi";
 
 const toLocalInput = (iso: string) => {
   const d = new Date(iso);
@@ -31,7 +30,6 @@ const AdminNewsForm = () => {
   const [category, setCategory] = useState<string>(NEWS_CATEGORIES[0]);
   const [publishedAt, setPublishedAt] = useState(toLocalInput(new Date().toISOString()));
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
-  const [originalCover, setOriginalCover] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -39,18 +37,14 @@ const AdminNewsForm = () => {
   const { data: existing, isLoading } = useQuery({
     queryKey: ["admin-news", id],
     enabled: !isNew,
-    queryFn: async () => {
-      const { data, error } = await supabase.from("news").select("*").eq("id", id!).maybeSingle();
-      if (error) throw error;
-      return data as News | null;
-    },
+    queryFn: () => getAdminNews(id!),
   });
 
   useEffect(() => {
     if (!existing) return;
     setTitle(existing.title); setSummary(existing.summary); setContent(existing.content);
     setCategory(existing.category); setPublishedAt(toLocalInput(existing.published_at));
-    setCoverUrl(existing.cover_url); setOriginalCover(existing.cover_url);
+    setCoverUrl(existing.cover_url);
   }, [existing]);
 
   useEffect(() => { document.title = `${isNew ? "Nova notícia" : "Editar notícia"} | Sindilojas Garanhuns`; }, [isNew]);
@@ -77,15 +71,7 @@ const AdminNewsForm = () => {
         status, cover_url: cover, published_at: new Date(publishedAt).toISOString(),
       };
 
-      if (isNew) {
-        const base = slugify(title) || "noticia";
-        const { error } = await supabase.from("news").insert({ ...payload, slug: `${base}-${Date.now().toString(36)}` });
-        if (error) throw error;
-      } else {
-        const { error } = await supabase.from("news").update(payload).eq("id", id!);
-        if (error) throw error;
-      }
-      if (originalCover && originalCover !== cover) await removeCover(originalCover);
+      await saveNews(isNew ? null : id!, payload);
 
       qc.invalidateQueries({ queryKey: ["admin-news"] });
       qc.invalidateQueries({ queryKey: ["news"] });

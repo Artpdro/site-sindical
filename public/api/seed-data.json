@@ -1,0 +1,64 @@
+{
+  "documents": [
+    {
+      "section": "cct-comercio",
+      "title": "Convenção Coletiva de Trabalho 2026/2027 – Comércio",
+      "description": "Vigência: 01/03/2026 a 28/02/2027 – Empregados do Comércio Varejista de Garanhuns/PE – Registro MTE PE000541/2026",
+      "file_url": "/documentos/cct-comercio-garanhuns-2026-2027.pdf",
+      "file_name": "cct-comercio-garanhuns-2026-2027.pdf",
+      "created_at": "2026-06-18 12:00:00"
+    },
+    {
+      "section": "aditivo-comercio",
+      "title": "Termo Aditivo à CCT 2026/2027 – Jornada de trabalho (Comércio)",
+      "description": "Vigência: 01/12/2026 a 28/02/2027 – Adequação da jornada e do repouso semanal à Emenda Constitucional nº 141/2026 – Registro MTE PE001530/2026 (21/12/2026)",
+      "file_url": "/documentos/termo-aditivo-comercio-garanhuns-2026-2027-pe001530.pdf",
+      "file_name": "termo-aditivo-comercio-garanhuns-2026-2027-pe001530.pdf",
+      "created_at": "2026-12-21 12:00:00"
+    },
+    {
+      "section": "cct-supermercado",
+      "title": "Convenção Coletiva de Trabalho 2026/2027 – Supermercados",
+      "description": "Vigência: 01/05/2026 a 30/04/2027 – Empregados nas Empresas de Supermercados e Similares – Registro MTE PE000882/2026 (28/08/2026)",
+      "file_url": "/documentos/cct-supermercados-garanhuns-2026-2027.pdf",
+      "file_name": "cct-supermercados-garanhuns-2026-2027.pdf",
+      "created_at": "2026-08-28 12:00:00"
+    },
+    {
+      "section": "cct-supermercado",
+      "title": "Convenção Coletiva de Trabalho 2025/2027 – Supermercados",
+      "description": "Vigência: 01/05/2025 a 30/04/2027 – Empregados nas Empresas de Supermercados e Similares – Registro MTE PE000861/2025 (15/07/2025)",
+      "file_url": "/documentos/cct-supermercados-garanhuns-2025-2027.pdf",
+      "file_name": "cct-supermercados-garanhuns-2025-2027.pdf",
+      "created_at": "2025-07-15 12:00:00"
+    },
+    {
+      "section": "aditivo-supermercado",
+      "title": "Termo Aditivo à CCT 2026/2027 – Jornada de trabalho (Supermercados)",
+      "description": "Vigência: 16/12/2026 a 30/04/2027 – Adequação da jornada e da escala 5x2 à Emenda Constitucional nº 141/2026 – Registro MTE PE001449/2026 (11/12/2026)",
+      "file_url": "/documentos/termo-aditivo-supermercados-garanhuns-2026-2027-pe001449.pdf",
+      "file_name": "termo-aditivo-supermercados-garanhuns-2026-2027-pe001449.pdf",
+      "created_at": "2026-12-11 12:00:00"
+    },
+    {
+      "section": "aditivo-supermercado",
+      "title": "Termo Aditivo à CCT 2026/2027 – Dia do Mercadeiro (Supermercados)",
+      "description": "Vigência: 01/05/2026 a 30/04/2027 – Flexibilização da abertura em 19/10/2026 – Registro MTE PE000989/2026 (24/09/2026)",
+      "file_url": "/documentos/termo-aditivo-supermercados-garanhuns-2026-2027-pe000989.pdf",
+      "file_name": "termo-aditivo-supermercados-garanhuns-2026-2027-pe000989.pdf",
+      "created_at": "2026-09-24 12:00:00"
+    }
+  ],
+  "news": [
+    {
+      "title": "Seminário Pós NRF 2026 chega a Garanhuns em 6 de abril",
+      "slug": "seminario-pos-nrf-2026-garanhuns",
+      "summary": "Em sua terceira turma, o seminário leva a Garanhuns as principais tendências do varejo mundial, inspiradas na NRF 2026. Inscrições gratuitas.",
+      "content": "Vem aí o Seminário Pós NRF 2026! Em sua terceira turma, o encontro chega a Garanhuns com ainda mais força, levando as principais tendências do varejo mundial, inspiradas na NRF 2026.\n\nA próxima parada será em Garanhuns, no dia 6 de abril, das 18h às 22h, no Centro Cultural Sesc, com uma noite de muito conteúdo, inovação e insights que podem transformar o seu negócio.\n\nA iniciativa é da Fecomércio PE, com apoio do Sebrae, Sesc, Senac e Sindilojas Garanhuns. Novas cidades também vão receber o seminário.\n\nServiço\nData: 6 de abril\nHorário: das 18h às 22h\nLocal: Centro Cultural Sesc – R. Cônego Benigno Lira, Centro, Garanhuns – PE\nInscrições gratuitas (link disponível no perfil do Sindilojas Garanhuns no Instagram).",
+      "cover_url": "/noticias/seminario-pos-nrf-2026.jpg",
+      "category": "Eventos",
+      "status": "published",
+      "published_at": "2026-03-23 12:00:00"
+    }
+  ]
+}

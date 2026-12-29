@@ -1,67 +1,58 @@
 import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from "react";
-import type { Session } from "@supabase/supabase-js";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { apiGet, apiPost, ApiError, setCsrf } from "@/lib/api";
+
+export interface AdminUser { name: string; email: string }
 
 interface AuthState {
-  session: Session | null;
+  admin: AdminUser | null;
   isAdmin: boolean;
   loading: boolean;
+  /** true quando o servidor da API não respondeu (ex.: ambiente sem PHP). */
+  unavailable: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
 }
 
 const Ctx = createContext<AuthState | null>(null);
 
-/** Verifica no banco (RLS) se o usuário autenticado consta na tabela admins. */
-async function checkAdmin(userId: string): Promise<boolean> {
-  const { data, error } = await supabase.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
-  return !error && !!data;
-}
+interface AuthResponse { logged_in?: boolean; admin?: AdminUser | null; csrf: string }
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [session, setSession] = useState<Session | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [admin, setAdmin] = useState<AdminUser | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
 
+  // Pergunta ao servidor se há sessão válida (a sessão fica em cookie HttpOnly).
   useEffect(() => {
-    if (!isSupabaseConfigured) return;
     let active = true;
-    const apply = async (s: Session | null) => {
-      const admin = s ? await checkAdmin(s.user.id) : false;
-      if (!active) return;
-      setSession(s);
-      setIsAdmin(admin);
-      setLoading(false);
-    };
-    supabase.auth.getSession().then(({ data }) => apply(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-      // evita chamadas ao Supabase dentro do callback (deadlock); adia para o próximo tick
-      setTimeout(() => apply(s), 0);
-    });
-    return () => {
-      active = false;
-      sub.subscription.unsubscribe();
-    };
+    apiGet<AuthResponse>("/api/auth.php")
+      .then((r) => { if (!active) return; setCsrf(r.csrf); setAdmin(r.logged_in ? r.admin ?? null : null); })
+      .catch(() => { if (active) setUnavailable(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    if (!isSupabaseConfigured) return "Autenticação não configurada.";
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error || !data.user) return "E-mail ou senha inválidos.";
-    if (!(await checkAdmin(data.user.id))) {
-      await supabase.auth.signOut();
-      return "Este usuário não tem permissão de administrador.";
+    try {
+      const r = await apiPost<AuthResponse>("/api/auth.php?action=login", { email, password });
+      setCsrf(r.csrf);
+      setAdmin(r.admin ?? null);
+      return null;
+    } catch (e) {
+      if (e instanceof ApiError && e.status > 0 && e.status < 500) return e.message;
+      return "Não foi possível entrar agora. Tente novamente em instantes.";
     }
-    return null;
   }, []);
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
-    setSession(null);
-    setIsAdmin(false);
+    try {
+      const r = await apiPost<AuthResponse>("/api/auth.php?action=logout", {});
+      setCsrf(r.csrf);
+    } catch { /* sessão local será descartada de qualquer forma */ }
+    setAdmin(null);
   }, []);
 
-  return <Ctx.Provider value={{ session, isAdmin, loading, signIn, signOut }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ admin, isAdmin: !!admin, loading, unavailable, signIn, signOut }}>{children}</Ctx.Provider>;
 };
 
 export const useAuth = () => {

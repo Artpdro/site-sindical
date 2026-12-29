@@ -5,3 +5,13 @@ dist
 !.env.example
 *.log
 .DS_Store
+
+# Backend PHP (Hostinger): nunca versionar credenciais, banco local, sessões ou uploads
+public/api/config.php
+public/api/storage/*
+!public/api/storage/.gitkeep
+!public/api/storage/.htaccess
+public/uploads/documents/*
+public/uploads/news/*
+!public/uploads/documents/.gitkeep
+!public/uploads/news/.gitkeep

@@ -14,12 +14,11 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import Brand from "@/components/Brand";
 import { useAuth } from "@/admin/AuthContext";
-import { supabase } from "@/lib/supabase";
 import { formatDate, type News } from "@/lib/news";
-import { removeCover } from "@/lib/newsAdminApi";
+import { deleteNews, listAdminNews, setNewsStatus } from "@/lib/newsAdminApi";
 
 const AdminDashboard = () => {
-  const { signOut, session } = useAuth();
+  const { signOut, admin } = useAuth();
   const { toast } = useToast();
   const qc = useQueryClient();
   const [toDelete, setToDelete] = useState<News | null>(null);
@@ -30,11 +29,7 @@ const AdminDashboard = () => {
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["admin-news"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("news").select("*").order("created_at", { ascending: false });
-      if (error) throw error;
-      return data as News[];
-    },
+    queryFn: listAdminNews,
   });
 
   const refresh = () => { qc.invalidateQueries({ queryKey: ["admin-news"] }); qc.invalidateQueries({ queryKey: ["news"] }); };
@@ -42,8 +37,7 @@ const AdminDashboard = () => {
   const toggle = useMutation({
     mutationFn: async (n: News) => {
       const next = n.status === "published" ? "draft" : "published";
-      const { error } = await supabase.from("news").update({ status: next }).eq("id", n.id);
-      if (error) throw error;
+      await setNewsStatus(n.id, next);
       return next;
     },
     onSuccess: (next) => { refresh(); toast({ title: next === "published" ? "Notícia publicada" : "Notícia retirada do ar" }); },
@@ -52,9 +46,7 @@ const AdminDashboard = () => {
 
   const del = useMutation({
     mutationFn: async (n: News) => {
-      const { error } = await supabase.from("news").delete().eq("id", n.id);
-      if (error) throw error;
-      await removeCover(n.cover_url);
+      await deleteNews(n.id);
     },
     onSuccess: () => { refresh(); setToDelete(null); toast({ title: "Notícia excluída" }); },
     onError: () => toast({ title: "Não foi possível excluir", variant: "destructive" }),
@@ -66,7 +58,7 @@ const AdminDashboard = () => {
         <div className="container flex h-16 items-center justify-between">
           <Brand />
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-muted-foreground sm:block">{session?.user.email}</span>
+            <span className="hidden text-xs text-muted-foreground sm:block">{admin?.email}</span>
             <Button variant="ghost" size="sm" asChild><Link to="/noticias"><ExternalLink className="mr-1.5 h-4 w-4" />Ver site</Link></Button>
             <Button variant="outline" size="sm" onClick={signOut}><LogOut className="mr-1.5 h-4 w-4" />Sair</Button>
           </div>

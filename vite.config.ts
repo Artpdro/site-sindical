@@ -11,6 +11,11 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    // Desenvolvimento: a API PHP roda à parte (php -S 127.0.0.1:8081 -t public). Veja README.
+    proxy: {
+      "/api": { target: "http://127.0.0.1:8081", changeOrigin: false },
+      "/uploads": { target: "http://127.0.0.1:8081", changeOrigin: false },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {

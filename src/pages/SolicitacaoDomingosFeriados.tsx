@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { apiPost, ApiError } from "@/lib/api";
 import { isValidCnpj, maskCnpj, maskPhone, onlyDigits } from "@/lib/validators";
 import { site } from "@/data/site";
 
@@ -37,17 +37,13 @@ const schema = z.object({
 
 type Values = z.infer<typeof schema>;
 
-/** Traduz a resposta da Edge Function em uma mensagem clara para o visitante. */
-async function mensagemDeErro(error: unknown, data: { error?: string } | null): Promise<string> {
-  let code = data?.error;
-  const ctx = (error as { context?: Response } | null)?.context;
-  if (!code && ctx && typeof ctx.json === "function") {
-    try { code = (await ctx.json())?.error; } catch { /* resposta sem JSON */ }
-  }
+/** Traduz a resposta da API em uma mensagem clara para o visitante. */
+function mensagemDeErro(error: unknown): string {
+  const code = error instanceof ApiError ? error.code : undefined;
   if (code === "invalid_data") return "Alguns dados parecem inválidos. Confira CNPJ, telefone, e-mail e data.";
   if (code === "invalid_date") return "A data escolhida não é válida (não pode estar no passado e, para domingo, precisa ser um domingo).";
   if (code === "rate_limited") return "Muitas solicitações em pouco tempo para este CNPJ. Tente novamente mais tarde.";
-  if (error && !ctx) return "Sem conexão com o servidor. Verifique sua internet e tente novamente.";
+  if (error instanceof ApiError && error.code === "network") return "Sem conexão com o servidor. Verifique sua internet e tente novamente.";
   return "Não foi possível registrar sua solicitação. Tente novamente em instantes ou entre em contato por telefone.";
 }
 
@@ -63,12 +59,8 @@ const SolicitacaoDomingosFeriados = () => {
 
   const onSubmit = async (v: Values) => {
     setSubmitError(null);
-    if (!isSupabaseConfigured) {
-      setSubmitError("O envio de solicitações ainda não está disponível. Tente novamente mais tarde.");
-      return;
-    }
-    const { data, error } = await supabase.functions.invoke("holiday-request", {
-      body: {
+    try {
+      const data = await apiPost<{ emailSent?: boolean }>("/api/holiday.php", {
         company_name: v.company_name.trim(),
         cnpj: onlyDigits(v.cnpj),
         responsible_name: v.responsible_name.trim(),
@@ -78,16 +70,13 @@ const SolicitacaoDomingosFeriados = () => {
         desired_date: v.desired_date,
         notes: v.notes?.trim() || null,
         website: honeypot.current?.value ?? "",
-      },
-    });
-    // Só confirma sucesso se o registro foi realmente gravado.
-    if (error || !data?.ok) {
-      setSubmitError(await mensagemDeErro(error, data));
-      return;
+      });
+      // Só confirma sucesso se o registro foi realmente gravado; "emailSent" diz se o aviso por e-mail saiu de fato.
+      setSent({ emailSent: data.emailSent === true });
+      form.reset();
+    } catch (error) {
+      setSubmitError(mensagemDeErro(error));
     }
-    // Gravado; "emailSent" diz se o aviso por e-mail ao sindicato saiu de fato.
-    setSent({ emailSent: data.emailSent === true });
-    form.reset();
   };
 
   return (
@@ -118,12 +107,6 @@ const SolicitacaoDomingosFeriados = () => {
           ) : (
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-8 space-y-8 border border-border bg-card p-5 shadow-card md:p-7">
-                {!isSupabaseConfigured && (
-                  <p role="alert" className="flex gap-2 border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
-                    <TriangleAlert className="h-4 w-4 shrink-0" /> O envio de solicitações ainda não está disponível.
-                  </p>
-                )}
-
                 <fieldset className="space-y-4">
                   <legend className="font-display text-sm font-bold uppercase tracking-wider text-primary">Identificação da empresa</legend>
                   <FormField control={form.control} name="company_name" render={({ field }) => (
@@ -175,7 +158,7 @@ const SolicitacaoDomingosFeriados = () => {
                 <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
 
                 {submitError && <p role="alert" className="text-sm text-destructive">{submitError}</p>}
-                <Button type="submit" size="lg" disabled={form.formState.isSubmitting || !isSupabaseConfigured}>
+                <Button type="submit" size="lg" disabled={form.formState.isSubmitting}>
                   <CalendarCheck className="mr-2 h-4 w-4" />
                   {form.formState.isSubmitting ? "Enviando…" : "Enviar solicitação"}
                 </Button>
