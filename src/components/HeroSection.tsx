@@ -30,9 +30,6 @@ const HeroSection = () => (
         <h1 className="font-display text-3xl font-extrabold leading-tight text-primary-foreground md:text-4xl lg:text-5xl">
           Sindilojas <span className="text-accent">Garanhuns</span>
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-primary-foreground/75 md:text-lg">
-          Representação e defesa das empresas do comércio, com foco em segurança jurídica, apoio institucional e fortalecimento do setor.
-        </p>
         <div className="mt-8">
           <Button size="lg" variant="secondary" className="w-full sm:w-auto" asChild>
             <Link to="/quem-somos">
